@@ -1,0 +1,297 @@
+# configs/harvest.yaml - the ONE mission of version 7 (on top of configs/common.yaml).
+#
+# Dense double row of pineapples on a raised bed, harvested from the ATEX XGH505H crawler with the UR10e + U-jaw
+# gripper and two crates on the vehicle bed.
+#   training   : light scene (task.mode xgh_light) - primitive shapes, procedural plants, short row segments
+#   evaluation : realistic scene (task.eval_mode xgh_detail, scripts/eval.py) - the user's meshes, per-leaf
+#                articulated plants; 2 x 30 plants, 0.30 m apart in a row, rows shifted 0.15 m along the row; the
+#                plants around the robot are interactive (pinesim/lod.py), every other plant is a static mesh
+# One fruit = one session: the arm starts and finishes it in the standby posture. A session that fails (grasp
+# missed, fruit dropped, leaf uprooted ...) skips that fruit, the row continues; a missed grasp gets one more try.
+#
+# This file was merged from the staged mission files of version 6 (mission1 + mission3); comments marked [v5] / [v6]
+# give the history of a value, [v7] / [USER v7] what changed for this version. Keys of the old one-plant platform
+# scene (task.placement, task.n_targets ...) are not used by the vehicle scenes.
+task:
+  mode: xgh_light
+  eval_mode: xgh_detail
+  n_plants: 8                          # light training row segment: 2 rows x 4 plants
+  n_targets: 1
+  level: 1                         # plant difficulty (0 sparse, 1 medium, 2 reference density); curriculum may lower it
+  max_steps: 30000                 # control steps (20 ms) incl. scripted phases
+  max_scene_attempts: 5            # training: resample the scene if perception/planning finds no route
+  placement:
+    radius_range: [0.55, 0.80]     # plant stalk distance from the robot base axis (m)
+    azimuth_deg_range: [0, 360]    # anywhere around the platform; the basket goes to azimuth + 180
+  # episode ends on: robot collision, floor contact, numerical blow-up, time limit, a LEAF UPROOTED [USER v5], a
+  # fruit knocked off / dropped, or when the fruit is in the basket and the arm is back in the default posture.
+  # Touching / bending leaves does NOT end it (penalised, the arm keeps avoiding leaves).
+  max_stops: 30
+  max_drive_steps: 1500
+  reach_window:                        # fruit position relative to the robot base (world x = travel direction)
+    dx_min: 0.78                       # [v7] a fruit closer than this is behind the reachable aligned poses (measured:
+                                       # none below 0.8 m); it stays where it is. (v6: 0.30)
+    dx_max: 1.12                       # [v6] was 0.68
+    dx_target: 1.05                    # [v7] 1.05 (v6: 1.00; aligned poses are reachable from 0.9-1.0 m on, measured;
+                                       # in the dense field the vehicle moves 0.15 m per fruit, so every fruit is
+                                       # worked about this far ahead). [v6] With the fruit only 0.5 m ahead the IDEAL close view (camera on
+                                       # the robot's side of the fruit) lies over the arm's own base and is unreachable
+                                       # (the wrist camera cannot come closer than ~0.5 m to the base axis, measured).
+                                       # The camera then went to the SIDE of the fruit: across the bed the hand passes
+                                       # through the crowns of the other row (fruit knocked off, measured), from the
+                                       # corridor side the arm passes over the lamp / camera corners of the bed (most
+                                       # paths rejected, measured). With the fruit 1.0 m ahead the robot-side view is
+                                       # reachable and the arm works straight ahead above the plants already harvested.
+    lateral_max: 0.40
+    advance_blind: 0.50                # nothing seen ahead but the row continues: advance one plant spacing
+    replan_shift: 0.0
+  hard_failures: [collision, floor_contact, timeout, sim_unstable]   # anything else = this fruit skipped
+  # [v7] a grasp that did not hold while the fruit is still on its plant: one more session for that fruit, from
+  # standby, with another real T2. Both attempts are recorded; the cycle time of such a fruit counts both.
+  retry: {max: 1, failures: [grasp_miss, grip_slip, pull_slip, detach_fail, line_blocked]}
+planning:
+  # scripted joint moves (survey, look, return): trapezoidal speed profile, slower near every perceived fruit [v6]
+  joint_speed_per_step: 0.0418      # rad per 20 ms of pan / lift in free space (2.0 rad/s; UR10e limit 2.09 rad/s)
+  joint_speed_ratio: [1.0, 1.0, 1.5, 1.5, 1.5, 1.5]   # elbow / wrists may turn 1.5x faster (UR10e 3.14 rad/s)
+  joint_speed_near_fruit: 0.0418   # [USER v7] no slow-down near fruit: every transport move at the joint speed limit
+                                   # (v6: 0.012 rad per 20 ms within fruit_slow_dist of a perceived fruit / crown)
+  joint_accel_per_step2: 0.003     # rad per (20 ms)^2 (7.5 rad/s^2)
+  path_check_step: 0.08            # rad between collision checks along a candidate joint path
+  move_max_candidates: 4           # collision-free candidate paths compared by leaf intrusion (first = simplest)
+  move_leaf_max_points: 700        # perceived leaf points used for that comparison
+  fruit_slow_dist: 0.06            # m: slowest inside this distance of a perceived fruit
+  fruit_free_dist: 0.30            # m: full speed beyond this distance
+  # survey: stops as soon as the required fruit is seen (early_stop); extra_views more when only part of it is seen
+  # [v6] 8 azimuths, camera 5 cm higher and closer to the base axis: every fruit 0.5-0.95 m from the base is inside
+  # at least one image (the old 6 views left gaps for plants leaning toward the robot)
+  scan: {radius: 0.45, height: 0.35, depression_deg: 62, azimuths_deg: [0, -50, 50], early_stop: true, extra_views: 0, settle_steps: 3, need: 1, 
+      stop_confidence: 0.15}
+  # close views: the approach runs along the camera rays of the decision view (T1 inside the window), so the views
+  # look at the fruit shoulder from moderate elevations (the U-jaw grips the fruit from the side)
+  # [v6] the FIRST view is the ideal gripper pose (robot side of the fruit, 30 deg above the horizon): the decision
+  # is made from it alone; views 2..n_views are only taken when that view gives no feasible line
+  look: {distance: 0.55, n_views: 3, elevations_deg: [30, 40, 18], azimuth_offsets_deg: [0, -35, 35, -70, 70, -110, 110], camera_radius_range: [0.22, 
+          1.10], settle_steps: 3, match_dist: 0.20, prefer_outside: true}
+  start_reach: {r_min: 0.20, r_max: 1.10, dz_min: -0.90, dz_max: 0.40, z_min_abs: 0.15}
+  carry: {retreat_distance: 0.20, lift_heights: [0.15, 0.30, 0.45], predrop_height: 0.15, lift_above_leaves: 0.05, lift_tube_radius: 0.106, 
+      lift_max_intrusion: 0.04, crown_radius: 0.09, crown_length: 0.20, retreat_to_t1: false}
+  extra_opening: 0.04
+  grip_height_target: -0.015       # pad centre this far along the fruit axis from the estimated fruit centre. [v7]
+                                   # 1.5 cm BELOW it: the estimate lies 0-2 cm above the true centre (the bottom of
+                                   # the fruit is hidden) and the mesh fruits are widest at or below their middle
+                                   # (measured); pads above the widest section hold a taper and the fruit slips. (v6: 0)
+  grip_height_tol: 0.005           #      (the exact height is then corrected by the pad contact position: harvest.regrip)
+harvest:
+  align_steps: 40                  # hold the planned pose at T2 until aligned (< 4 mm, < 1.5 deg)
+  open_steps: 15                   # gripper opens at T2 (0.3 s)
+  advance_step: 0.0025             # m per 20 ms (0.125 m/s, was 0.2) from T2 until the fruit axis is between the pads
+  advance_touch_force: 12.0        # N on one jaw: stop, back off, shift toward that jaw (fruit centred in the U) [v6]
+  advance_corrections: 3
+  advance_correct_shift: 0.008     # m per correction
+  advance_backoff: 0.012           # m
+  t1_verify: {enabled: true, settle_steps: 3, min_points: 60, max_disagreement: 0.06, min_shift: 0.004, max_shift: 0.03, depth_weight: 0.5} # [v6] gripper camera re-detects the fruit with the jaw tips at T1
+  advance_margin: 0.0              # extra advance beyond the estimated fruit axis (m)
+  close_steps: 30                  # 0.6 s jaw closing (was 0.8)
+  grasp_min_pad_force: 2.0         # N per jaw (servo current sensing)
+  method: pluck                    # pluck | twist: how the gripped fruit is taken off the stalk. [USER v7] pluck is
+                                   # the method of this version (training and evaluation); twist stays selectable
+  # pluck = tilt the fruit about its base by more than 45 deg while pulling it up (like a tea shoot); when no tilt
+  # direction is feasible or the stem does not tear off, the twist below is used instead
+  pluck: {max_deg: 70.0, step_deg: 1.0, back_step_deg: 2.0, hold_steps: 10, lift: 0.015, clear_lift: 0.06, min_feasible_deg: 45.0, direction: rcm,
+      rcm_max_deg: 125.0, rcm_min_feasible_deg: 80.0, rcm_step_deg: 1.6,   # [PDF] rcm = turn about the line stalk top -> T1:
+      # the tool axis stays on T1. That line is only about 20 deg off the stalk, so the motion is mostly a WRING with some
+      # bend (measured: stem bent 30 deg at 85 deg of turn); it needs the angle of the twist method. side | forward | auto
+      # = the tilt of version 6 (tool axis leaves T1 by 12 cm on average).
+      crown_length: 0.15, fruit_margin: 0.03}
+  twist_step_deg: 1.6              # per 20 ms -> 80 deg/s (was 60)
+  twist_max_deg: 125.0             # (was 150; the strongest stem snaps at 115 deg)
+  twist_plan_step_deg: 9.0         # angular step of the feasibility check of the swing
+  twist_leaf_force_abort: 200.0    # N: leaves resisting the twisting hand -> stop, turn back, twist the other way
+  untwist_step_deg: 3.0            # per 20 ms: back to the approach orientation after the stem snapped [v6]
+  untwist_after_break: true
+  untwist_lift: 0.06               # m along the fruit axis BEFORE turning back: turned back at the picking height the
+  untwist_lift_steps: 20           # fruit ran into the stalk top / the leaves that had sprung back and was pushed out
+                                   # of the pads (measured)
+  twist_min_feasible_deg: 40.0
+  pull_up: true                    # [v6] twist did not snap the stem -> pull along the fruit axis (tension)
+  pull_up_distance: 0.06           # m
+  pull_up_step: 0.0015             # m per 20 ms (0.075 m/s)
+  centre_step: 0.002               # m per 20 ms while centring the pads on the fruit's widest section
+  # [v6] closed-loop grip height from the pad contact position: the fruit's widest section must lie within
+  # `tolerance` of the pad centre line. Above it the pads hold a taper and the fruit slides down and out (measured);
+  # below it a disturbance (stem snap) squeezes the fruit up and out (measured) - the widest section is the neutral,
+  # stable place for two flat pads.
+  regrip: {enabled: true, equator_offset: 0.0, tolerance: 0.010, max_tries: 2, max_shift: 0.03, release_gap: 0.012, release_steps: 6, close_steps: 20}
+  release_steps: 15
+limits:
+  leaf_uproot_rad: 1.15            # [PROV guess] bend of a leaf's ROOT hinge at which the leaf is torn out of the
+                                   # rosette (~66 deg) -> "leaf_uprooted": the session ends [USER v5]
+  leaf_damage_rad: 0.9             # any hinge bent beyond this = a leaf damage event (counted + penalised, not terminal)
+  line_guard_frac: 0.85            # root bend > this x uproot limit on the line: back out to T1 and re-plan
+  line_guard_retries: 2
+  leaf_guard_lead_steps: 5         # [v6] guards also trip when the root bend will pass the guard within this many steps
+  move_guard_frac: 0.75            # [v6] root bend > this x uproot limit during a view move: stop, go back, skip the view
+  carry_guard_frac: 0.80           # [v6] root bend > this x uproot limit while pulling out / lifting: stop and
+  carry_guard_retries: 1           #      re-plan the carry with the other pull-out direction (once per fruit)
+  guard_new_views: 2               # [v6] leaf guard on the line / advance: up to this many NEW camera views to re-decide
+  stalk_force: 40.0                # N robot vs stalk (touching the peduncle is normal; pushing it hard is damage)
+  other_fruit_force: 10.0          # N robot vs a fruit that is not the target
+  target_touch_force: 40.0         # N jaws pressing the target before closing
+  t1_threshold: 0.03
+  grasp_pos_tol: 0.015             # tip within this of T2 -> open + advance
+  grasp_orient_deg: 12.0
+  drop_tol: 0.03
+  drop_margin: 0.06                # fruit farther than radius + this from the TCP while carrying = dropped
+reward:                            # [v6] re-balanced so that the return follows SUCCESS (see docs/PERUBAHAN_V6.md)
+  time_penalty: -0.02
+  distance_penalty: 0.05           # was 0.5: summed to about -80 per successful episode and hid the success signal
+  progress_weight: 20.0
+  smoothness_penalty: 0.05
+  cross_track_penalty: 150.0
+  rcm_penalty: 150.0               # [PDF] same size: tool axis off the pivot T1 during the insertion
+  orientation_penalty: 0.5
+  leaf_energy_penalty: 0.15        # touching / bending leaves: penalised every step (avoid leaves)
+  leaf_energy_ref: 0.1
+  leaf_energy_cap: 3.0
+  leaf_damage_penalty: -5.0        # per new leaf damage event
+  shield_penalty: -0.5             # per step in which the safety shield replaced the action
+  fail_penalty: -40.0              # EVERY failure (RL phase or scripted move), once
+  contact_penalty: -10.0           # on top of fail_penalty
+  plant_damage_penalty: -20.0      # on top: leaf uprooted, plant / other fruit hit, fruit knocked off
+  harvest_fail_penalty: 0.0        # (covered by fail_penalty)
+  drop_penalty: -10.0              # on top: fruit dropped / missed the crate
+  timeout_penalty: 0.0             # (covered by fail_penalty)
+  phase_bonus: 5.0
+  grasp_bonus: 10.0
+  detach_bonus: 10.0
+  place_reward: 60.0               # per fruit in the crate (was 40)
+  success_bonus: 30.0              # every target placed and the arm back in the default posture (was 0)
+policy:
+  residual_scale_pos: 0.15         # [v7] 0.15 (v6: 0.5): the correction may shift the command by 30 % of the reference
+  residual_scale_rot: 0.15         # step at most. With 0.5 and the short training budget of this machine the policy
+                                   # drifted and LOWERED the harvest rate (light scene 11/12 -> 8/12, measured).
+  progress_min: 0.25               # progress floor (was 0.4): the policy may slow down more in front of leaves
+  depth_authority: 0.010           # [PDF] m: the policy's vote may move the insertion depth of the open jaws this far
+  target_gate: [0.04, 0.10]        # residual fades out over the last 10 -> 4 cm before T2 (a later gate, 6 -> 2 cm, was
+                                   # tried in v6: the residual then pushed the closed jaws off the line at the fruit ->
+                                   # fruit_hit / route_blocked in the line phase during training)
+  # [USER v7] every transport phase at the joint speed limit of the arm (control.joint_speed_max); slow only on the
+  # straight last piece pre-grasp -> real T2 (final_speed), the advance, the grip and the pluck (harvest.*).
+  # hand speed asked for = speed_scale * phase_pos_gain * 0.5 m/s, limited by the pursuit distance (about
+  # 8 * phase_lookahead m/s) and then by the joint speed limits.
+  approach_speed_scale: 1.0
+  line_speed_scale: 1.0
+  retreat_speed_scale: 1.0
+  lift_speed_scale: 1.0
+  carry_pos_gain: 2.0              # (v6 name; used when phase_pos_gain is absent)
+  carry_speed_scale: 1.0
+  # retreat / lift (the gripped fruit leaves the plant through the leaves) stay at about 0.5 m/s: at 0.7 m/s a leaf
+  # dragged the fruit out of the pads (fruit_dropped, measured); the transport above the plants runs at the limit
+  phase_pos_gain: {approach: 4.0, line: 4.0, retreat: 1.5, lift: 1.5, transport: 4.0}
+  phase_lookahead: {approach: 0.12, line: 0.10, retreat: 0.06, lift: 0.06, transport: 0.25}   # m of route
+  final_speed: 0.10                # m/s on the straight piece pre-grasp -> real T2
+  # [v7] stricter path following, OFF by default. Measured (light scene): the jaw tips run 22 mm (mean) / 43 mm (max)
+  # beside the planned path (still 14 mm at 0.25 m/s) - leaves push the hand aside, the position servos are soft.
+  # With tangent_lead + cross_track_gain 3 the distance halves (10 mm / 22 mm), but the hand then pushes the leaves
+  # aside instead of giving way: realistic field 19/24 fruits against 24/24 on the same 24 plants without it. Giving way
+  # to the leaves is worth more than staying on the line, so the soft follower stays the default.
+  tangent_lead: false              # stretch + path: aim along the path tangent (no cutting of bends) ...
+  cross_track_gain: 0.0            # ... and pull back onto the path (1 + gain) times as hard
+  path_speed: null                 # optional cap (m/s) on the curved path; null = joint speed limit [USER v7]
+  residual_phases: [approach, line]   # [v6] phases in which the residual policy acts (carry phases: reference only)
+  residual_stall_steps: 60         # [v6] no progress along the route for 1.2 s -> residual off for this phase
+  residual_shield_limit: 3         #      safety shield interventions per phase before the residual is switched off
+  carry_slew: 0.075                # max change of the executed action per 20 ms while carrying (v6: 0.15 at gain 2;
+                                   # the same hand acceleration at gain 4)
+  # [v6] tip speed limit near every perceived fruit (m/s): near_speed at <= near_dist, free_speed at >= free_dist
+  # [v7] switched off: the user asks for the joint speed limit everywhere except the last straight piece (v6: on)
+  fruit_governor: {enabled: false, near_dist: 0.02, free_dist: 0.25, near_speed: 0.06, free_speed: 0.60, carry_free_speed: 1.0}
+  wrist_force_scale: 20.0
+train:
+  timesteps: 20000                     # short fine-tuning budget (2-core machine)
+  n_envs: 1
+  eval_freq: 5000
+  eval_episodes: 3                 # VALIDATION seeds (checkpoint selection); final numbers use other seeds (scripts/eval_*)
+  eval_seed: 797400
+
+
+robot:
+  base_mount_height: 0.911             # deck rib top of the XGH505H bed (user's CAD)
+  base_cylinder_half: 0.05
+  base_quat_wxyz: [0, 0, 0, -1]
+  home_tcp_local: [0.45, 0.0, 0.15]
+  default_pan_deg: 180.0               # default posture pointing forward (travel direction), above the canopy
+
+xgh:                                   # vehicle geometry measured from the user's STL files (vehicle frame, metres)
+  base_pos_in_vehicle: [0.82, 0.0, 0.911]   # arm on the centre line, 8 cm behind the front edge of the bed
+  bed_dz: -0.068
+  deck_top: 0.911
+  deck_plate: [0.902, 0.908]
+  bed_x: [-1.150, 0.900]
+  bed_half_y: 0.585
+  bed_bottom: 0.742
+  track_x: [-1.009, 0.737]
+  track_y: [0.485, 0.615]
+  track_top: 0.48
+  wheel_radius: 0.09
+  wheel_z: 0.087
+  wheels_x: [-0.650, -0.423, -0.223, -0.023, 0.177, 0.420]
+  wheels_lift: [0.010, 0, 0, 0, 0, 0.010]
+  mass: {track_box: 50, deck: 120, bed_frame: 60, posts: 15, wheel: 5}
+  baskets:
+    - {prefix: basket, xy: [0.078, 0.2695]}
+    - {prefix: basket2, xy: [0.078, -0.2695]}
+  basket_floor_z: 0.926
+  corner_cam:                          # under the front-RIGHT bed corner: sees the work area and part of the arm
+    pos: [0.94, -0.585, 0.85]
+    target: [1.55, 0.0, 0.48]
+    fovy: 75
+  indicator:                           # blinking lamp under the front-LEFT bed corner (opposite the camera) [USER v5]
+    pos: [0.92, 0.585, 0.86]
+    radius: 0.028
+  start_x: 0.0
+
+gripper:
+  housing_mass: 3.424
+
+basket:
+  inner_size: [0.355, 0.477, 0.26]     # XGH505H crates (user's CAD)
+  wall_thickness: 0.01
+  floor_thickness: 0.03
+  capacity: 8
+  # [v6] floor layer 2 x 3 (far corners first), fruits 7-8 between them
+  drop_pattern: [[-0.085, -0.145], [0.085, 0.145], [-0.085, 0.145], [0.085, -0.145], [-0.085, 0.0], [0.085, 0.0], [0.0, -0.0725], [0.0, 0.0725]] # [v7] 1 cm further from the long walls (v6: +-0.155)
+  drop_clearance: 0.10
+  settle_time: 0.6
+
+plant:
+  mute_penetrating_leaves: true        # leaves a picked fruit is already inside stop colliding until it is clear
+
+field:
+  plants_per_row: 2                    # [v5] training field: 2 x 2 plants (one light episode ~10 min wall)
+  first_plant_x: 1.87                  # 1.05 m ahead of the base at the start (v6: 1.65 = 0.83 m)
+  vehicle_start_x: 0.0
+
+
+eval_field:                            # realistic evaluation field (scripts/eval.py)
+  length_m: 9.0
+  before_section: harvested            # [v7] section runs (scripts/eval_sections.py): the plants before the section
+                                       # carry no fruit, as in a run of the whole row (as_is = they still do)
+  plants_per_row: 30                   # 2 rows -> 60 plants, last plant 8.85 m after the first [v7: spacing 0.30 m]
+  first_plant_x: 1.87
+  seed: 2026
+  lod:
+    rule: nearest                      # [v7] interactive = the target and the plants next to it along the row
+    n_interactive: 7                   #      (target + 3 before + 3 after); all others static meshes
+                                       # (target_previous_next = the v5 three-plant rule)
+    pool_per_kind: 2                   # kinds repeat every 5 plants along the row -> 7 neighbours need 2 per kind
+    render_window: [-3.0, 7.0]         # MuJoCo draws static plants only here (CPU rendering); HTML has all
+
+sac:
+  learning_starts: 1500                # [v7] the critic first learns the new task from reference-like behaviour
+  critic_warmup_steps: 3000
+  actor_anchor_coef: 5.0               # [v7] strong pull toward zero correction (v6: 1.0), never below ...
+  actor_anchor_floor: 0.5              # ... half of it (v6: 0.05): a short training run must not drift
+
+scenery:
+  shadows: {enabled: true, sun: [3.0, 7.0, 9.0], intensity: 3.0, ambient: 0.6, map_size: 4096, bias: -0.0002}
