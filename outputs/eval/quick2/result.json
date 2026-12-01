@@ -1,0 +1,1978 @@
+{
+ "policy": "onnx:models/harvest_v1.onnx",
+ "harvest_method": "pluck",
+ "seed": 990000,
+ "field_seed": 2026,
+ "n_plants": 12,
+ "n_placed": 12,
+ "n_targets": 12,
+ "failure": "",
+ "termination": "success",
+ "stops": 10,
+ "vehicle_travel_m": 2.062671897555039,
+ "drift_max_m": 0.0009007350048833018,
+ "crate_counts": [
+  6,
+  6
+ ],
+ "unloads": 0,
+ "stored_by_operator": 0,
+ "lod_swaps": 24,
+ "lod_deferred": 0,
+ "lod_max_interactive": 7,
+ "skipped": {},
+ "damage_events": 0,
+ "leaf_damage": 6,
+ "attempts": 13,
+ "grasped": 13,
+ "detached": 12,
+ "est_error_cm_median": 1.1564376588006586,
+ "control_steps": 13775,
+ "rl_steps": 3236,
+ "sim_time_s": 275.5,
+ "compute_s": 93.53715992202342,
+ "fail_phase": "pull",
+ "timing": {
+  "fruits_timed": 12,
+  "observe_to_basket_s_mean": 25.97810509058535,
+  "observe_to_basket_s_median": 24.58690076303175,
+  "observe_to_basket_s_max": 40.27854072599904,
+  "observe_to_basket_under_40s": 0.9166666666666666,
+  "cycle_s_mean": 28.283105090585348,
+  "compute_s_mean": 7.48477175725202,
+  "s_per_fruit": 30.75309666016862,
+  "motion_s_total": 275.5,
+  "compute_s_total": 93.53715992202342
+ },
+ "observe_to_basket_s": [
+  26.3,
+  30.9,
+  22.6,
+  27.5,
+  18.5,
+  40.3,
+  22.6,
+  30.3,
+  22.9,
+  23.8,
+  20.7,
+  25.4
+ ],
+ "cycle_incl_repeats_s": [
+  28.9,
+  33.0,
+  42.6,
+  30.5,
+  20.6,
+  42.7,
+  24.8,
+  32.3,
+  25.4,
+  26.5,
+  22.5,
+  27.6
+ ],
+ "cycle_incl_repeats_mean_s": 29.7893555478351,
+ "cycle_incl_repeats_max_s": 42.71854072599906,
+ "cycles_under_40s": 10,
+ "repeated_attempts": [
+  "pull_slip"
+ ],
+ "joint_speed_peak_over_limit": {
+  "scan": 0.95,
+  "look": 0.94,
+  "approach": 0.86,
+  "line": 0.84,
+  "align": 0.11,
+  "open": 0.09,
+  "advance": 0.11,
+  "grasp": 0.18,
+  "regrip": 0.1,
+  "pluck": 0.66,
+  "retreat": 0.69,
+  "lift": 0.83,
+  "transport": 0.89,
+  "release": 0.08,
+  "verify": 0.08,
+  "return": 0.98,
+  "drive": 0.84,
+  "twist": 0.66,
+  "pull": 0.04,
+  "back_out": 0.24
+ },
+ "compute_by": {
+  "views": 0.91,
+  "move_plan": 4.95,
+  "perception": 13.49,
+  "plan_approach": 36.08,
+  "replan_parallel": 7.87,
+  "replan_sim_camera": 21.19,
+  "twist_plan": 34.48,
+  "plan_carry": 3.61,
+  "route_check": 0.02
+ },
+ "overrides": {
+  "harvest": {
+   "method": "pluck"
+  },
+  "eval_field": {
+   "plants_per_row": 6
+  }
+ },
+ "replan_stats": {
+  "kept": 52
+ },
+ "rcm_pivot_error_mm": {
+  "line": [
+   3.8,
+   14.6
+  ],
+  "align": [
+   1.3,
+   14.8
+  ],
+  "open": [
+   2.0,
+   13.4
+  ],
+  "advance": [
+   3.8,
+   25.5
+  ],
+  "grasp": [
+   6.3,
+   12.3
+  ],
+  "regrip": [
+   4.4,
+   26.2
+  ],
+  "pluck": [
+   22.8,
+   268.7
+  ],
+  "retreat": [
+   10.7,
+   63.3
+  ],
+  "twist": [
+   138.5,
+   269.9
+  ],
+  "pull": [
+   14.8,
+   26.8
+  ]
+ },
+ "side_beds_per_side": 3,
+ "side_edge_gap_m": 0.7,
+ "side_plants": 96,
+ "targets": [
+  {
+   "slot_gt": 6,
+   "est_error": 0.02195686209286886,
+   "plan_reason": "ok",
+   "face": "band",
+   "clearance": 0.03646443758063644,
+   "grasped": true,
+   "detached": true,
+   "placed": true,
+   "twist_deg": 0.0,
+   "pluck_deg": 105.6000000000001,
+   "method": "pluck",
+   "stem_force": 43.52790696767673,
+   "stem_torque": 1.1124773335337927,
+   "advance_cm": 14.09654143525464,
+   "failure": "",
+   "t_start": 0.0,
+   "t_decided": 3.34,
+   "t_grasped": 8.52,
+   "t_placed": 15.14,
+   "t_end": 17.740000000000002,
+   "compute_s": 11.12538266699994,
+   "n_views": 2,
+   "t1_shift_cm": NaN,
+   "advance_corrections": 0,
+   "grip_drop_cm": 1.0571325957142934,
+   "regrips": 1,
+   "carry_guards": 0,
+   "plan_info": {
+    "face": "band",
+    "clearance": 0.0365,
+    "rank": 0.0,
+    "votes": 0.0,
+    "elevation_deg": 35.0,
+    "leaf_intrusion": 0.0055,
+    "advance": 0.141,
+    "n_feasible": 1.0,
+    "azimuth_deg": 7.5,
+    "height_frac": 0.7391,
+    "tube_cost": 0.0,
+    "tube_max": 0.0,
+    "tube_bend_deg": 0.0,
+    "tube_touch": 0.0,
+    "line_cost": 0.0481,
+    "line_max": 0.0118,
+    "line_bend_deg": 1.211,
+    "line_unseen": 0.0,
+    "bend_radius": 0.2611,
+    "tube_unseen": 0.0,
+    "path_length": 0.3625,
+    "t1_length": 0.2,
+    "turn_deg": 7.1843,
+    "n_cells_seen": 64.0,
+    "cell_row": 4.0,
+    "cell_col": 4.0,
+    "sampler": "diffusion",
+    "candidate": 110.0,
+    "n_paths": 64.0,
+    "n_paths_ok": 59.0
+   },
+   "rcm_mm": {
+    "line": [
+     2.1,
+     5.3
+    ],
+    "align": [
+     0.9,
+     1.2
+    ],
+    "open": [
+     0.2,
+     0.4
+    ],
+    "advance": [
+     1.4,
+     4.3
+    ],
+    "grasp": [
+     3.6,
+     3.6
+    ],
+    "regrip": [
+     4.1,
+     5.9
+    ],
+    "pluck": [
+     8.5,
+     16.2
+    ],
+    "retreat": [
+     4.8,
+     13.3
+    ]
+   },
+   "depth_offset_mm": -0.0,
+   "replans": 5,
+   "replan_switches": 0,
+   "root_bend_in_deg": 0.43648358867819526,
+   "root_bend_out_deg": 29.404498359570756,
+   "exit": "axis_now",
+   "plant": 0
+  },
+  {
+   "slot_gt": 2,
+   "est_error": 0.005512752776632444,
+   "plan_reason": "ok",
+   "face": "band",
+   "clearance": 0.017177296807694246,
+   "grasped": true,
+   "detached": true,
+   "placed": true,
+   "twist_deg": 108.8000000000001,
+   "pluck_deg": 80.00000000000006,
+   "method": "twist",
+   "stem_force": 46.47976219930041,
+   "stem_torque": 1.5654338593471002,
+   "advance_cm": 13.201078569611433,
+   "failure": "",
+   "t_start": 17.740000000000002,
+   "t_decided": 21.400000000000002,
+   "t_grasped": 27.44,
+   "t_placed": 39.08,
+   "t_end": 41.2,
+   "compute_s": 9.572268378004082,
+   "n_views": 1,
+   "t1_shift_cm": NaN,
+   "advance_corrections": 0,
+   "grip_drop_cm": 3.1168706706850204,
+   "regrips": 1,
+   "carry_guards": 0,
+   "plan_info": {
+    "face": "band",
+    "clearance": 0.0172,
+    "rank": 0.0,
+    "votes": 0.0,
+    "elevation_deg": 35.0,
+    "leaf_intrusion": 0.1232,
+    "advance": 0.132,
+    "n_feasible": 1.0,
+    "azimuth_deg": 52.5,
+    "height_frac": 0.8453,
+    "tube_cost": 0.0,
+    "tube_max": 0.0,
+    "tube_bend_deg": 0.0,
+    "tube_touch": 0.0,
+    "line_cost": 0.7124,
+    "line_max": 0.0379,
+    "line_bend_deg": 4.5791,
+    "line_unseen": 0.0,
+    "bend_radius": 0.0875,
+    "tube_unseen": 0.0172,
+    "path_length": 0.5611,
+    "t1_length": 0.2,
+    "turn_deg": 51.2198,
+    "n_cells_seen": 50.0,
+    "cell_row": 6.0,
+    "cell_col": 7.0,
+    "sampler": "diffusion",
+    "candidate": 167.0,
+    "n_paths": 64.0,
+    "n_paths_ok": 64.0
+   },
+   "rcm_mm": {
+    "line": [
+     2.9,
+     6.4
+    ],
+    "align": [
+     1.0,
+     1.1
+    ],
+    "open": [
+     0.3,
+     0.7
+    ],
+    "advance": [
+     4.5,
+     14.7
+    ],
+    "grasp": [
+     11.8,
+     12.3
+    ],
+    "regrip": [
+     4.0,
+     11.4
+    ],
+    "pluck": [
+     7.1,
+     14.1
+    ],
+    "twist": [
+     170.1,
+     269.9
+    ],
+    "retreat": [
+     15.3,
+     45.4
+    ]
+   },
+   "depth_offset_mm": 0.2,
+   "replans": 5,
+   "replan_switches": 0,
+   "root_bend_in_deg": 2.9057553916894134,
+   "root_bend_out_deg": 18.10566078176059,
+   "exit": "axis_now",
+   "plant": 1
+  },
+  {
+   "slot_gt": 8,
+   "est_error": 0.06312443030919,
+   "plan_reason": "ok",
+   "face": "band",
+   "clearance": 0.010963231302485391,
+   "grasped": true,
+   "detached": false,
+   "placed": false,
+   "twist_deg": 0.0,
+   "pluck_deg": 0.0,
+   "method": "twist",
+   "stem_force": 39.925231704549645,
+   "stem_torque": 0.025094108748426717,
+   "advance_cm": 14.81610035517976,
+   "failure": "pull_slip",
+   "t_start": 41.2,
+   "t_decided": 45.04,
+   "t_grasped": 51.160000000000004,
+   "t_placed": NaN,
+   "t_end": NaN,
+   "compute_s": 3.415005486996961,
+   "n_views": 2,
+   "t1_shift_cm": NaN,
+   "advance_corrections": 0,
+   "grip_drop_cm": 1.6119677697055808,
+   "regrips": 1,
+   "carry_guards": 0,
+   "plan_info": {
+    "face": "band",
+    "clearance": 0.011,
+    "rank": 0.0,
+    "votes": 0.0,
+    "elevation_deg": 35.0,
+    "leaf_intrusion": 0.0,
+    "advance": 0.1482,
+    "n_feasible": 1.0,
+    "azimuth_deg": -37.5,
+    "height_frac": 0.5266,
+    "tube_cost": 0.0,
+    "tube_max": 0.0,
+    "tube_bend_deg": 0.0,
+    "tube_touch": 0.0,
+    "line_cost": 0.383,
+    "line_max": 0.0332,
+    "line_bend_deg": 3.7255,
+    "line_unseen": 0.0,
+    "bend_radius": 0.0925,
+    "tube_unseen": 0.0,
+    "path_length": 0.4801,
+    "t1_length": 0.2,
+    "turn_deg": 39.9602,
+    "n_cells_seen": 16.0,
+    "cell_row": 0.0,
+    "cell_col": 1.0,
+    "sampler": "diffusion",
+    "candidate": 5.0,
+    "n_paths": 32.0,
+    "n_paths_ok": 32.0
+   },
+   "rcm_mm": {
+    "line": [
+     4.9,
+     11.2
+    ],
+    "align": [
+     0.3,
+     0.4
+    ],
+    "open": [
+     0.4,
+     0.6
+    ],
+    "advance": [
+     1.2,
+     4.0
+    ],
+    "grasp": [
+     5.4,
+     6.0
+    ],
+    "regrip": [
+     5.4,
+     11.3
+    ],
+    "pull": [
+     17.4,
+     24.6
+    ]
+   },
+   "depth_offset_mm": 0.1,
+   "replans": 4,
+   "replan_switches": 0,
+   "root_bend_in_deg": 1.901863228431925,
+   "root_bend_out_deg": 0.0,
+   "exit": "",
+   "plant": 2
+  },
+  {
+   "slot_gt": 8,
+   "est_error": 0.010666279096618145,
+   "plan_reason": "ok",
+   "face": "band",
+   "clearance": 0.006097078173313477,
+   "grasped": true,
+   "detached": true,
+   "placed": true,
+   "twist_deg": 54.0,
+   "pluck_deg": 0.0,
+   "method": "pull",
+   "stem_force": 80.45098471495893,
+   "stem_torque": 0.644324911295921,
+   "advance_cm": 14.393384154901131,
+   "failure": "",
+   "t_start": 55.86,
+   "t_decided": 58.24,
+   "t_grasped": 64.62,
+   "t_placed": 71.46000000000001,
+   "t_end": 73.32000000000001,
+   "compute_s": 7.031199742981698,
+   "n_views": 2,
+   "t1_shift_cm": NaN,
+   "advance_corrections": 0,
+   "grip_drop_cm": 0.0,
+   "regrips": 1,
+   "carry_guards": 0,
+   "plan_info": {
+    "face": "band",
+    "clearance": 0.0061,
+    "rank": 0.0,
+    "votes": 0.0,
+    "elevation_deg": 35.0,
+    "leaf_intrusion": 0.153,
+    "advance": 0.1439,
+    "n_feasible": 1.0,
+    "azimuth_deg": -22.5,
+    "height_frac": 0.6859,
+    "tube_cost": 0.0686,
+    "tube_max": 0.0184,
+    "tube_bend_deg": 1.6515,
+    "tube_touch": 7.0,
+    "line_cost": 1.1505,
+    "line_max": 0.0539,
+    "line_bend_deg": 6.3761,
+    "line_unseen": 0.0,
+    "bend_radius": 0.131,
+    "tube_unseen": 0.0,
+    "path_length": 0.4599,
+    "t1_length": 0.2,
+    "turn_deg": 28.6798,
+    "n_cells_seen": 54.0,
+    "cell_row": 3.0,
+    "cell_col": 2.0,
+    "sampler": "diffusion",
+    "candidate": 80.0,
+    "n_paths": 48.0,
+    "n_paths_ok": 48.0
+   },
+   "rcm_mm": {
+    "line": [
+     5.3,
+     13.2
+    ],
+    "align": [
+     2.8,
+     3.2
+    ],
+    "open": [
+     3.2,
+     3.7
+    ],
+    "advance": [
+     8.3,
+     14.2
+    ],
+    "grasp": [
+     6.5,
+     9.4
+    ],
+    "regrip": [
+     3.5,
+     6.0
+    ],
+    "twist": [
+     86.6,
+     172.1
+    ],
+    "pull": [
+     15.4,
+     26.8
+    ],
+    "retreat": [
+     7.2,
+     26.8
+    ]
+   },
+   "depth_offset_mm": -0.1,
+   "replans": 4,
+   "replan_switches": 0,
+   "root_bend_in_deg": 7.797925067694712,
+   "root_bend_out_deg": 20.861686939779,
+   "exit": "axis_now",
+   "plant": 2
+  },
+  {
+   "slot_gt": 4,
+   "est_error": 0.0064778078145563385,
+   "plan_reason": "ok",
+   "face": "band",
+   "clearance": 0.03218192481746411,
+   "grasped": true,
+   "detached": true,
+   "placed": true,
+   "twist_deg": 0.0,
+   "pluck_deg": 84.80000000000007,
+   "method": "pluck",
+   "stem_force": 36.726562040150924,
+   "stem_torque": 1.0624124220273305,
+   "advance_cm": 14.505190182035237,
+   "failure": "",
+   "t_start": 73.32000000000001,
+   "t_decided": 78.3,
+   "t_grasped": 83.26,
+   "t_placed": 89.46000000000001,
+   "t_end": 92.5,
+   "compute_s": 11.35046129800321,
+   "n_views": 3,
+   "t1_shift_cm": NaN,
+   "advance_corrections": 0,
+   "grip_drop_cm": 0.942393805961558,
+   "regrips": 1,
+   "carry_guards": 0,
+   "plan_info": {
+    "face": "band",
+    "clearance": 0.0322,
+    "rank": 0.0,
+    "votes": 0.0,
+    "elevation_deg": 35.0,
+    "leaf_intrusion": 0.0018,
+    "advance": 0.1451,
+    "n_feasible": 1.0,
+    "azimuth_deg": 7.5,
+    "height_frac": 0.7391,
+    "tube_cost": 0.0,
+    "tube_max": 0.0,
+    "tube_bend_deg": 0.0,
+    "tube_touch": 0.0,
+    "line_cost": 0.229,
+    "line_max": 0.0249,
+    "line_bend_deg": 2.539,
+    "line_unseen": 0.0,
+    "bend_radius": 0.2807,
+    "tube_unseen": 0.0,
+    "path_length": 0.363,
+    "t1_length": 0.2,
+    "turn_deg": 7.1112,
+    "n_cells_seen": 64.0,
+    "cell_row": 4.0,
+    "cell_col": 4.0,
+    "sampler": "diffusion",
+    "candidate": 110.0,
+    "n_paths": 64.0,
+    "n_paths_ok": 64.0
+   },
+   "rcm_mm": {
+    "line": [
+     2.9,
+     10.1
+    ],
+    "align": [
+     1.0,
+     1.1
+    ],
+    "open": [
+     0.5,
+     0.7
+    ],
+    "advance": [
+     2.1,
+     4.6
+    ],
+    "grasp": [
+     0.8,
+     3.6
+    ],
+    "regrip": [
+     6.4,
+     8.2
+    ],
+    "pluck": [
+     18.6,
+     32.1
+    ],
+    "retreat": [
+     5.1,
+     21.2
+    ]
+   },
+   "depth_offset_mm": -0.0,
+   "replans": 2,
+   "replan_switches": 0,
+   "root_bend_in_deg": 11.294856423117116,
+   "root_bend_out_deg": 5.375088320688303,
+   "exit": "axis_now",
+   "plant": 4
+  },
+  {
+   "slot_gt": 0,
+   "est_error": 0.010981264581812217,
+   "plan_reason": "ok",
+   "face": "band",
+   "clearance": 0.0004214577133238098,
+   "grasped": true,
+   "detached": true,
+   "placed": true,
+   "twist_deg": 0.0,
+   "pluck_deg": 0.0,
+   "method": "pull",
+   "stem_force": 62.951161664168225,
+   "stem_torque": 0.020632644230436557,
+   "advance_cm": 13.20908981825253,
+   "failure": "",
+   "t_start": 92.5,
+   "t_decided": 94.74,
+   "t_grasped": 100.98,
+   "t_placed": 106.8,
+   "t_end": 108.86,
+   "compute_s": 4.225570162961958,
+   "n_views": 1,
+   "t1_shift_cm": NaN,
+   "advance_corrections": 0,
+   "grip_drop_cm": 3.215592940212677,
+   "regrips": 1,
+   "carry_guards": 0,
+   "plan_info": {
+    "face": "band",
+    "clearance": 0.0004,
+    "rank": 0.0,
+    "votes": 0.0,
+    "elevation_deg": 35.0,
+    "leaf_intrusion": 0.1218,
+    "advance": 0.1321,
+    "n_feasible": 1.0,
+    "azimuth_deg": 7.5,
+    "height_frac": 0.8453,
+    "tube_cost": 0.0,
+    "tube_max": 0.0,
+    "tube_bend_deg": 0.0,
+    "tube_touch": 0.0,
+    "line_cost": 0.6157,
+    "line_max": 0.0505,
+    "line_bend_deg": 5.5354,
+    "line_unseen": 0.0,
+    "bend_radius": 0.1266,
+    "tube_unseen": 0.0233,
+    "path_length": 0.4143,
+    "t1_length": 0.2,
+    "turn_deg": 18.2342,
+    "n_cells_seen": 38.0,
+    "cell_row": 6.0,
+    "cell_col": 4.0,
+    "sampler": "diffusion",
+    "candidate": 158.0,
+    "n_paths": 48.0,
+    "n_paths_ok": 33.0
+   },
+   "rcm_mm": {
+    "line": [
+     6.4,
+     13.6
+    ],
+    "align": [
+     0.7,
+     0.9
+    ],
+    "open": [
+     0.3,
+     0.5
+    ],
+    "advance": [
+     2.2,
+     5.7
+    ],
+    "grasp": [
+     10.4,
+     11.3
+    ],
+    "regrip": [
+     5.5,
+     10.7
+    ],
+    "pull": [
+     14.5,
+     22.7
+    ],
+    "retreat": [
+     5.7,
+     22.8
+    ]
+   },
+   "depth_offset_mm": 0.1,
+   "replans": 3,
+   "replan_switches": 0,
+   "root_bend_in_deg": 3.955263487313526,
+   "root_bend_out_deg": 13.238708770515993,
+   "exit": "axis_now",
+   "plant": 3
+  },
+  {
+   "slot_gt": 7,
+   "est_error": 0.024335962341741523,
+   "plan_reason": "ok",
+   "face": "band",
+   "clearance": -0.010167460028459585,
+   "grasped": true,
+   "detached": true,
+   "placed": true,
+   "twist_deg": 99.20000000000009,
+   "pluck_deg": 75.20000000000006,
+   "method": "twist",
+   "stem_force": 34.92545486546848,
+   "stem_torque": 1.490644363649219,
+   "advance_cm": 13.705552042882948,
+   "failure": "",
+   "t_start": 108.86,
+   "t_decided": 119.18,
+   "t_grasped": 123.06,
+   "t_placed": 135.48,
+   "t_end": 137.92000000000002,
+   "compute_s": 13.658540725999046,
+   "n_views": 5,
+   "t1_shift_cm": NaN,
+   "advance_corrections": 0,
+   "grip_drop_cm": 1.9987665736540963,
+   "regrips": 0,
+   "carry_guards": 0,
+   "plan_info": {
+    "face": "band",
+    "clearance": -0.0102,
+    "rank": 0.0,
+    "votes": 0.0,
+    "elevation_deg": 35.0,
+    "leaf_intrusion": 0.1004,
+    "advance": 0.1371,
+    "n_feasible": 1.0,
+    "azimuth_deg": -52.5,
+    "height_frac": 0.7922,
+    "tube_cost": 0.0765,
+    "tube_max": 0.03,
+    "tube_bend_deg": 2.8399,
+    "tube_touch": 5.0,
+    "line_cost": 1.3218,
+    "line_max": 0.0538,
+    "line_bend_deg": 5.8592,
+    "line_unseen": 0.0714,
+    "bend_radius": 0.1175,
+    "tube_unseen": 0.0192,
+    "path_length": 0.504,
+    "t1_length": 0.2,
+    "turn_deg": 36.6347,
+    "n_cells_seen": 63.0,
+    "cell_row": 5.0,
+    "cell_col": 0.0,
+    "sampler": "diffusion",
+    "candidate": 122.0,
+    "n_paths": 16.0,
+    "n_paths_ok": 14.0
+   },
+   "rcm_mm": {
+    "line": [
+     3.0,
+     8.4
+    ],
+    "align": [
+     1.3,
+     1.4
+    ],
+    "open": [
+     5.4,
+     6.4
+    ],
+    "advance": [
+     4.0,
+     7.9
+    ],
+    "grasp": [
+     3.1,
+     4.5
+    ],
+    "pluck": [
+     8.8,
+     16.7
+    ],
+    "twist": [
+     156.2,
+     251.8
+    ],
+    "retreat": [
+     16.2,
+     42.1
+    ]
+   },
+   "depth_offset_mm": 0.8,
+   "replans": 4,
+   "replan_switches": 0,
+   "root_bend_in_deg": 4.701341892190096,
+   "root_bend_out_deg": 27.464781715057192,
+   "exit": "axis_now",
+   "plant": 5
+  },
+  {
+   "slot_gt": 3,
+   "est_error": 0.007776892747353067,
+   "plan_reason": "ok",
+   "face": "band",
+   "clearance": 0.01566233540447979,
+   "grasped": true,
+   "detached": true,
+   "placed": true,
+   "twist_deg": 80.00000000000006,
+   "pluck_deg": 21.000000000000007,
+   "method": "twist",
+   "stem_force": 44.99951896689446,
+   "stem_torque": 1.1307739590465218,
+   "advance_cm": 13.201078569612656,
+   "failure": "",
+   "t_start": 137.92000000000002,
+   "t_decided": 141.88,
+   "t_grasped": 148.52,
+   "t_placed": 157.04,
+   "t_end": 159.24,
+   "compute_s": 3.4767154540022602,
+   "n_views": 2,
+   "t1_shift_cm": NaN,
+   "advance_corrections": 0,
+   "grip_drop_cm": 3.3078375922339593,
+   "regrips": 1,
+   "carry_guards": 0,
+   "plan_info": {
+    "face": "band",
+    "clearance": 0.0157,
+    "rank": 0.0,
+    "votes": 0.0,
+    "elevation_deg": 35.0,
+    "leaf_intrusion": 0.2522,
+    "advance": 0.132,
+    "n_feasible": 1.0,
+    "azimuth_deg": 37.5,
+    "height_frac": 0.8453,
+    "tube_cost": 0.2391,
+    "tube_max": 0.0461,
+    "tube_bend_deg": 4.3434,
+    "tube_touch": 10.0,
+    "line_cost": 1.1085,
+    "line_max": 0.0483,
+    "line_bend_deg": 5.4778,
+    "line_unseen": 0.0,
+    "bend_radius": 0.1019,
+    "tube_unseen": 0.0,
+    "path_length": 0.4159,
+    "t1_length": 0.2,
+    "turn_deg": 26.571,
+    "n_cells_seen": 45.0,
+    "cell_row": 6.0,
+    "cell_col": 6.0,
+    "sampler": "diffusion",
+    "candidate": 164.0,
+    "n_paths": 16.0,
+    "n_paths_ok": 16.0
+   },
+   "rcm_mm": {
+    "line": [
+     5.1,
+     12.1
+    ],
+    "align": [
+     0.8,
+     0.9
+    ],
+    "open": [
+     1.6,
+     2.2
+    ],
+    "advance": [
+     6.2,
+     13.4
+    ],
+    "grasp": [
+     9.3,
+     11.3
+    ],
+    "regrip": [
+     4.3,
+     8.5
+    ],
+    "pluck": [
+     33.3,
+     70.8
+    ],
+    "twist": [
+     144.7,
+     236.1
+    ],
+    "retreat": [
+     22.8,
+     55.2
+    ]
+   },
+   "depth_offset_mm": 0.2,
+   "replans": 3,
+   "replan_switches": 0,
+   "root_bend_in_deg": 5.783597886095868,
+   "root_bend_out_deg": 35.732273286503506,
+   "exit": "axis_now",
+   "plant": 6
+  },
+  {
+   "slot_gt": 9,
+   "est_error": 0.019082590156666485,
+   "plan_reason": "ok",
+   "face": "band",
+   "clearance": 0.018522248323631627,
+   "grasped": true,
+   "detached": true,
+   "placed": true,
+   "twist_deg": 99.0,
+   "pluck_deg": 64.00000000000004,
+   "method": "pull",
+   "stem_force": 72.94728003616298,
+   "stem_torque": 1.1523205404341743,
+   "advance_cm": 14.39338415490122,
+   "failure": "",
+   "t_start": 159.24,
+   "t_decided": 161.48,
+   "t_grasped": 169.1,
+   "t_placed": 184.24,
+   "t_end": 186.22,
+   "compute_s": 5.3176403590186965,
+   "n_views": 1,
+   "t1_shift_cm": NaN,
+   "advance_corrections": 0,
+   "grip_drop_cm": 0.0,
+   "regrips": 2,
+   "carry_guards": 0,
+   "plan_info": {
+    "face": "band",
+    "clearance": 0.0185,
+    "rank": 0.0,
+    "votes": 0.0,
+    "elevation_deg": 35.0,
+    "leaf_intrusion": 0.163,
+    "advance": 0.1439,
+    "n_feasible": 1.0,
+    "azimuth_deg": -22.5,
+    "height_frac": 0.6859,
+    "tube_cost": 0.2742,
+    "tube_max": 0.0494,
+    "tube_bend_deg": 4.6683,
+    "tube_touch": 12.0,
+    "line_cost": 1.7433,
+    "line_max": 0.0478,
+    "line_bend_deg": 5.4171,
+    "line_unseen": 0.0714,
+    "bend_radius": 0.1704,
+    "tube_unseen": 0.0222,
+    "path_length": 0.4368,
+    "t1_length": 0.2,
+    "turn_deg": 14.4855,
+    "n_cells_seen": 43.0,
+    "cell_row": 3.0,
+    "cell_col": 2.0,
+    "sampler": "diffusion",
+    "candidate": 80.0,
+    "n_paths": 32.0,
+    "n_paths_ok": 32.0
+   },
+   "rcm_mm": {
+    "line": [
+     4.9,
+     14.6
+    ],
+    "align": [
+     6.0,
+     14.8
+    ],
+    "open": [
+     11.9,
+     13.4
+    ],
+    "advance": [
+     10.3,
+     25.5
+    ],
+    "grasp": [
+     9.0,
+     10.8
+    ],
+    "regrip": [
+     6.0,
+     26.2
+    ],
+    "pluck": [
+     19.4,
+     31.6
+    ],
+    "twist": [
+     135.0,
+     264.5
+    ],
+    "pull": [
+     11.7,
+     22.8
+    ],
+    "retreat": [
+     5.8,
+     22.6
+    ]
+   },
+   "depth_offset_mm": 0.1,
+   "replans": 4,
+   "replan_switches": 0,
+   "root_bend_in_deg": 15.133631117847685,
+   "root_bend_out_deg": 19.833447775422734,
+   "exit": "axis_now",
+   "plant": 7
+  },
+  {
+   "slot_gt": 1,
+   "est_error": 0.011642073386135246,
+   "plan_reason": "ok",
+   "face": "band",
+   "clearance": 0.027642298762287465,
+   "grasped": true,
+   "detached": true,
+   "placed": true,
+   "twist_deg": 0.0,
+   "pluck_deg": 91.20000000000007,
+   "method": "pluck",
+   "stem_force": 57.432032951301544,
+   "stem_torque": 1.1450855061253222,
+   "advance_cm": 14.09654143525447,
+   "failure": "",
+   "t_start": 186.22,
+   "t_decided": 189.78,
+   "t_grasped": 195.62,
+   "t_placed": 203.3,
+   "t_end": 205.82,
+   "compute_s": 5.801651157977176,
+   "n_views": 1,
+   "t1_shift_cm": NaN,
+   "advance_corrections": 0,
+   "grip_drop_cm": 0.9457542713294086,
+   "regrips": 2,
+   "carry_guards": 0,
+   "plan_info": {
+    "face": "band",
+    "clearance": 0.0276,
+    "rank": 0.0,
+    "votes": 0.0,
+    "elevation_deg": 35.0,
+    "leaf_intrusion": 0.152,
+    "advance": 0.141,
+    "n_feasible": 1.0,
+    "azimuth_deg": -22.5,
+    "height_frac": 0.7391,
+    "tube_cost": 0.0,
+    "tube_max": 0.0,
+    "tube_bend_deg": 0.0,
+    "tube_touch": 0.0,
+    "line_cost": 0.2144,
+    "line_max": 0.0278,
+    "line_bend_deg": 3.0435,
+    "line_unseen": 0.0,
+    "bend_radius": 0.1051,
+    "tube_unseen": 0.0,
+    "path_length": 0.4156,
+    "t1_length": 0.2,
+    "turn_deg": 27.8187,
+    "n_cells_seen": 62.0,
+    "cell_row": 4.0,
+    "cell_col": 2.0,
+    "sampler": "diffusion",
+    "candidate": 104.0,
+    "n_paths": 64.0,
+    "n_paths_ok": 64.0
+   },
+   "rcm_mm": {
+    "line": [
+     5.0,
+     13.4
+    ],
+    "align": [
+     0.5,
+     0.8
+    ],
+    "open": [
+     1.8,
+     2.8
+    ],
+    "advance": [
+     1.9,
+     4.2
+    ],
+    "grasp": [
+     4.0,
+     4.2
+    ],
+    "regrip": [
+     2.7,
+     4.4
+    ],
+    "pluck": [
+     7.3,
+     18.0
+    ],
+    "retreat": [
+     7.2,
+     18.9
+    ]
+   },
+   "depth_offset_mm": 0.2,
+   "replans": 4,
+   "replan_switches": 0,
+   "root_bend_in_deg": 2.818324660013505,
+   "root_bend_out_deg": 23.459223138065717,
+   "exit": "axis_now",
+   "plant": 8
+  },
+  {
+   "slot_gt": 5,
+   "est_error": 0.011564376588006586,
+   "plan_reason": "ok",
+   "face": "band",
+   "clearance": 0.03432610862620448,
+   "grasped": true,
+   "detached": true,
+   "placed": true,
+   "twist_deg": 0.0,
+   "pluck_deg": 116.80000000000011,
+   "method": "pluck",
+   "stem_force": 57.12053494621757,
+   "stem_torque": 1.446320619954169,
+   "advance_cm": 14.096541435249499,
+   "failure": "",
+   "t_start": 205.82,
+   "t_decided": 209.98000000000002,
+   "t_grasped": 214.0,
+   "t_placed": 223.82,
+   "t_end": 226.6,
+   "compute_s": 5.764747625013115,
+   "n_views": 2,
+   "t1_shift_cm": NaN,
+   "advance_corrections": 0,
+   "grip_drop_cm": 0.9457542713290042,
+   "regrips": 0,
+   "carry_guards": 0,
+   "plan_info": {
+    "face": "band",
+    "clearance": 0.0343,
+    "rank": 0.0,
+    "votes": 0.0,
+    "elevation_deg": 35.0,
+    "leaf_intrusion": 0.0298,
+    "advance": 0.141,
+    "n_feasible": 1.0,
+    "azimuth_deg": 52.5,
+    "height_frac": 0.7391,
+    "tube_cost": 0.0009,
+    "tube_max": 0.0009,
+    "tube_bend_deg": 0.089,
+    "tube_touch": 1.0,
+    "line_cost": 0.0711,
+    "line_max": 0.0107,
+    "line_bend_deg": 1.1436,
+    "line_unseen": 0.0,
+    "bend_radius": 0.0996,
+    "tube_unseen": 0.0172,
+    "path_length": 0.5606,
+    "t1_length": 0.2,
+    "turn_deg": 52.4945,
+    "n_cells_seen": 61.0,
+    "cell_row": 4.0,
+    "cell_col": 7.0,
+    "sampler": "diffusion",
+    "candidate": 119.0,
+    "n_paths": 64.0,
+    "n_paths_ok": 48.0
+   },
+   "rcm_mm": {
+    "line": [
+     2.4,
+     5.3
+    ],
+    "align": [
+     0.7,
+     0.8
+    ],
+    "open": [
+     0.1,
+     0.4
+    ],
+    "advance": [
+     0.8,
+     3.2
+    ],
+    "grasp": [
+     7.0,
+     7.8
+    ],
+    "pluck": [
+     23.1,
+     43.5
+    ],
+    "retreat": [
+     6.6,
+     28.1
+    ]
+   },
+   "depth_offset_mm": 0.1,
+   "replans": 4,
+   "replan_switches": 0,
+   "root_bend_in_deg": 8.442007439323166e-16,
+   "root_bend_out_deg": 27.104497244098233,
+   "exit": "axis_now",
+   "plant": 9
+  },
+  {
+   "slot_gt": 6,
+   "est_error": 0.024017236234317743,
+   "plan_reason": "ok",
+   "face": "band",
+   "clearance": 0.022750826274776925,
+   "grasped": true,
+   "detached": true,
+   "placed": true,
+   "twist_deg": 0.0,
+   "pluck_deg": 67.20000000000005,
+   "method": "pluck",
+   "stem_force": 32.78852584105008,
+   "stem_torque": 0.8883743919726659,
+   "advance_cm": 13.705552042887547,
+   "failure": "",
+   "t_start": 226.6,
+   "t_decided": 230.16,
+   "t_grasped": 236.20000000000002,
+   "t_placed": 241.68,
+   "t_end": 243.54,
+   "compute_s": 5.584029615012696,
+   "n_views": 2,
+   "t1_shift_cm": NaN,
+   "advance_corrections": 0,
+   "grip_drop_cm": 2.043422673393181,
+   "regrips": 2,
+   "carry_guards": 0,
+   "plan_info": {
+    "face": "band",
+    "clearance": 0.0228,
+    "rank": 0.0,
+    "votes": 0.0,
+    "elevation_deg": 35.0,
+    "leaf_intrusion": 0.117,
+    "advance": 0.1371,
+    "n_feasible": 1.0,
+    "azimuth_deg": -7.5,
+    "height_frac": 0.7922,
+    "tube_cost": 0.0,
+    "tube_max": 0.0,
+    "tube_bend_deg": 0.0,
+    "tube_touch": 0.0,
+    "line_cost": 1.1753,
+    "line_max": 0.0535,
+    "line_bend_deg": 5.7637,
+    "line_unseen": 0.0,
+    "bend_radius": 0.1345,
+    "tube_unseen": 0.0,
+    "path_length": 0.3736,
+    "t1_length": 0.2,
+    "turn_deg": 16.4938,
+    "n_cells_seen": 59.0,
+    "cell_row": 5.0,
+    "cell_col": 3.0,
+    "sampler": "diffusion",
+    "candidate": 131.0,
+    "n_paths": 64.0,
+    "n_paths_ok": 64.0
+   },
+   "rcm_mm": {
+    "line": [
+     1.9,
+     7.3
+    ],
+    "align": [
+     0.6,
+     0.8
+    ],
+    "open": [
+     0.1,
+     0.3
+    ],
+    "advance": [
+     4.0,
+     10.7
+    ],
+    "grasp": [
+     7.1,
+     9.7
+    ],
+    "regrip": [
+     2.0,
+     6.7
+    ],
+    "pluck": [
+     5.0,
+     11.1
+    ],
+    "retreat": [
+     6.8,
+     20.0
+    ]
+   },
+   "depth_offset_mm": 0.0,
+   "replans": 4,
+   "replan_switches": 0,
+   "root_bend_in_deg": 14.664986452935876,
+   "root_bend_out_deg": 24.47098958739366,
+   "exit": "axis_now",
+   "plant": 10
+  },
+  {
+   "slot_gt": 2,
+   "est_error": 0.005555649678193458,
+   "plan_reason": "ok",
+   "face": "band",
+   "clearance": 0.007236082400469326,
+   "grasped": true,
+   "detached": true,
+   "placed": true,
+   "twist_deg": 0.0,
+   "pluck_deg": 56.00000000000006,
+   "method": "pluck",
+   "stem_force": 29.376463923007822,
+   "stem_torque": 0.7939797224884376,
+   "advance_cm": 14.816100355184222,
+   "failure": "",
+   "t_start": 243.54,
+   "t_decided": 247.76000000000002,
+   "t_grasped": 252.26000000000002,
+   "t_placed": 262.04,
+   "t_end": 264.24,
+   "compute_s": 6.909053901050356,
+   "n_views": 2,
+   "t1_shift_cm": NaN,
+   "advance_corrections": 0,
+   "grip_drop_cm": 1.7819677697045904,
+   "regrips": 0,
+   "carry_guards": 0,
+   "plan_info": {
+    "face": "band",
+    "clearance": 0.0072,
+    "rank": 0.0,
+    "votes": 0.0,
+    "elevation_deg": 35.0,
+    "leaf_intrusion": 0.4928,
+    "advance": 0.1482,
+    "n_feasible": 1.0,
+    "azimuth_deg": 7.5,
+    "height_frac": 0.5266,
+    "tube_cost": 1.2565,
+    "tube_max": 0.0488,
+    "tube_bend_deg": 4.6256,
+    "tube_touch": 57.0,
+    "line_cost": 3.2456,
+    "line_max": 0.0526,
+    "line_bend_deg": 7.1096,
+    "line_unseen": 0.0,
+    "bend_radius": 0.1814,
+    "tube_unseen": 0.02,
+    "path_length": 0.4894,
+    "t1_length": 0.2,
+    "turn_deg": 14.2388,
+    "n_cells_seen": 64.0,
+    "cell_row": 0.0,
+    "cell_col": 4.0,
+    "sampler": "diffusion",
+    "candidate": 14.0,
+    "n_paths": 32.0,
+    "n_paths_ok": 32.0
+   },
+   "rcm_mm": {
+    "line": [
+     3.0,
+     10.3
+    ],
+    "align": [
+     0.6,
+     0.7
+    ],
+    "open": [
+     0.7,
+     0.8
+    ],
+    "advance": [
+     2.4,
+     6.7
+    ],
+    "grasp": [
+     3.5,
+     3.8
+    ],
+    "pluck": [
+     97.2,
+     268.7
+    ],
+    "retreat": [
+     25.4,
+     63.3
+    ]
+   },
+   "depth_offset_mm": 0.0,
+   "replans": 6,
+   "replan_switches": 0,
+   "root_bend_in_deg": 8.658226694068015,
+   "root_bend_out_deg": 32.907502093031326,
+   "exit": "axis_now",
+   "plant": 11
+  }
+ ],
+ "wall_s": 559.7,
+ "video_frames": null,
+ "events": [
+  "49: scan: 1 views, 3 fruit",
+  "49: LOD: interactive [0, 1, 2, 3] (+4 / -0)",
+  "167: target slot 6: est err 2.2 cm, 2 view(s) (camera beside the jaws), real T2 (Ep) in grid cell row 4 / column 4 (64 cells seen), azimuth +8 deg / 74 % height; T1 (Fp, RCM pivot) 20 cm out at 35 deg, line clearance 3.6 cm, turn on the way to T1 7 deg; path 36 cm (diffusion), tube cost 0.0 cm, deepest 0.0 cm, 59/64 paths passed",
+  "167: phase approach",
+  "212: phase line",
+  "376: re-grip: widest section -2.4 cm from the pad centre line -> hand -2.4 cm",
+  "426: pluck direction: rcm",
+  "492: stem tore off at tilt 106 deg (stem bent 44 deg, F 43 N, T 1.11 N m)",
+  "497: phase retreat",
+  "537: phase lift",
+  "591: phase transport",
+  "757: fruit 6 in basket",
+  "757: fruit in crate basket (1)",
+  "959: vehicle at x=0.134 (target 0.149)",
+  "959: LOD: interactive [0, 1, 2, 3, 4] (+1 / -0)",
+  "1070: target slot 2: est err 0.6 cm, 1 view(s) (camera beside the jaws), real T2 (Ep) in grid cell row 6 / column 7 (50 cells seen), azimuth +52 deg / 85 % height; T1 (Fp, RCM pivot) 20 cm out at 35 deg, line clearance 1.7 cm, turn on the way to T1 51 deg; path 56 cm (diffusion), tube cost 0.0 cm, deepest 0.0 cm, 64/64 paths passed",
+  "1070: phase approach",
+  "1123: phase line",
+  "1284: re-grip: widest section +1.0 cm from the pad centre line -> hand +1.0 cm",
+  "1328: re-grip does not converge (+1.0 -> -1.0 cm): back to the planned grip height",
+  "1372: pluck direction: rcm",
+  "1387: pluck tilt 24 deg stopped (leaf force 217 N), stem not torn off: trying another direction",
+  "1437: pluck direction: rcm",
+  "1487: pluck tilt 80 deg stopped (leaf force 213 N), stem not torn off",
+  "1563: pluck did not take the fruit off: twisting instead",
+  "1631: stem broke at twist -109 deg (F 2 N, T 1.57 N m)",
+  "1718: phase retreat",
+  "1760: phase lift",
+  "1807: phase transport",
+  "1954: fruit 2 in basket",
+  "1954: fruit in crate basket2 (1)",
+  "2132: vehicle at x=0.277 (target 0.291)",
+  "2132: LOD: interactive [0, 1, 2, 3, 4, 5] (+1 / -0)",
+  "2252: target slot 8: est err 6.3 cm, 2 view(s) (camera beside the jaws), real T2 (Ep) in grid cell row 0 / column 1 (16 cells seen), azimuth -38 deg / 53 % height; T1 (Fp, RCM pivot) 20 cm out at 35 deg, line clearance 1.1 cm, turn on the way to T1 40 deg; path 48 cm (diffusion), tube cost 0.0 cm, deepest 0.0 cm, 32/32 paths passed",
+  "2252: phase approach",
+  "2297: phase line",
+  "2452: re-grip: widest section -3.0 cm from the pad centre line -> hand -3.0 cm",
+  "2505: re-grip does not converge (-3.0 -> -2.8 cm): back to the planned grip height",
+  "2558: pluck infeasible (reach / neighbour fruit / stalk in the swing)",
+  "2558: pluck did not take the fruit off: twisting instead",
+  "2558: twist infeasible (reach / neighbour fruit in the swing) -> pull only",
+  "2558: stem not broken by the twist: pulling along the fruit axis",
+  "2579: FAIL pull_slip",
+  "2579: pull_slip: fruit still on its plant -> back to standby, second attempt with another real T2",
+  "2793: LOD: interactive [0, 1, 2, 3, 4, 5] (+0 / -0)",
+  "2912: target slot 8: est err 1.1 cm, 2 view(s) (camera beside the jaws), real T2 (Ep) in grid cell row 3 / column 2 (54 cells seen), azimuth -22 deg / 69 % height; T1 (Fp, RCM pivot) 20 cm out at 35 deg, line clearance 0.6 cm, turn on the way to T1 29 deg; path 46 cm (diffusion), tube cost 6.9 cm, deepest 1.8 cm, 48/48 paths passed",
+  "2912: phase approach",
+  "2957: phase line",
+  "3139: re-grip: widest section +1.5 cm from the pad centre line -> hand +1.5 cm",
+  "3185: re-grip does not converge (+1.5 -> -1.2 cm): back to the planned grip height",
+  "3231: pluck infeasible (reach / neighbour fruit / stalk in the swing)",
+  "3231: pluck did not take the fruit off: twisting instead",
+  "3265: twist -54 deg stopped (limit), stem not broken",
+  "3309: stem not broken by the twist: pulling along the fruit axis",
+  "3345: stem broke during the axial pull (F 80 N, T 0.03 N m)",
+  "3345: phase retreat",
+  "3386: phase lift",
+  "3436: phase transport",
+  "3573: fruit 8 in basket",
+  "3573: fruit in crate basket (2)",
+  "3748: vehicle at x=0.480 (target 0.494)",
+  "3748: LOD: interactive [1, 2, 3, 4, 5, 6, 7] (+2 / -1)",
+  "3793: no plan from nose direction (elevation 42, offset -0.0): no_candidate {}",
+  "3915: target slot 4: est err 0.6 cm, 3 view(s) (camera beside the jaws), real T2 (Ep) in grid cell row 4 / column 4 (64 cells seen), azimuth +8 deg / 74 % height; T1 (Fp, RCM pivot) 20 cm out at 35 deg, line clearance 3.2 cm, turn on the way to T1 7 deg; path 36 cm (diffusion), tube cost 0.0 cm, deepest 0.0 cm, 64/64 paths passed",
+  "3915: phase approach",
+  "3943: phase line",
+  "4115: re-grip: widest section -1.8 cm from the pad centre line -> hand -1.8 cm",
+  "4163: pluck direction: rcm",
+  "4216: stem tore off at tilt 85 deg (stem bent 27 deg, F 37 N, T 1.06 N m)",
+  "4221: phase retreat",
+  "4262: phase lift",
+  "4312: phase transport",
+  "4473: fruit 4 in basket",
+  "4473: fruit in crate basket2 (2)",
+  "4625: LOD: interactive [0, 1, 2, 3, 4, 5, 6] (+1 / -1)",
+  "4737: target slot 0: est err 1.1 cm, 1 view(s) (camera beside the jaws), real T2 (Ep) in grid cell row 6 / column 4 (38 cells seen), azimuth +8 deg / 85 % height; T1 (Fp, RCM pivot) 20 cm out at 35 deg, line clearance 0.0 cm, turn on the way to T1 18 deg; path 41 cm (diffusion), tube cost 0.0 cm, deepest 0.0 cm, 33/48 paths passed",
+  "4737: phase approach",
+  "4778: phase line",
+  "4949: re-grip: widest section -2.3 cm from the pad centre line -> hand -2.3 cm",
+  "4999: re-grip does not converge (-2.3 -> -2.0 cm): back to the planned grip height",
+  "5049: pluck infeasible (reach / neighbour fruit / stalk in the swing)",
+  "5049: pluck did not take the fruit off: twisting instead",
+  "5049: twist infeasible (reach / neighbour fruit in the swing) -> pull only",
+  "5049: stem not broken by the twist: pulling along the fruit axis",
+  "5074: stem broke during the axial pull (F 63 N, T 0.02 N m)",
+  "5074: phase retreat",
+  "5114: phase lift",
+  "5156: phase transport",
+  "5340: fruit 0 in basket",
+  "5340: fruit in crate basket (3)",
+  "5527: vehicle at x=0.697 (target 0.712)",
+  "5527: LOD: interactive [2, 3, 4, 5, 6, 7, 8] (+2 / -2)",
+  "5588: no plan from nose direction (elevation 42, offset 0.0): no_candidate {}",
+  "5771: no plan from nose direction (elevation 30, offset 25.0): no_candidate {}",
+  "5959: target slot 7: est err 2.4 cm, 5 view(s) (camera beside the jaws), real T2 (Ep) in grid cell row 5 / column 0 (63 cells seen), azimuth -52 deg / 79 % height; T1 (Fp, RCM pivot) 20 cm out at 35 deg, line clearance -1.0 cm, turn on the way to T1 37 deg; path 50 cm (diffusion), tube cost 7.7 cm, deepest 3.0 cm, 14/16 paths passed",
+  "5959: phase approach",
+  "5998: phase line",
+  "6153: pluck direction: rcm",
+  "6200: pluck tilt 75 deg stopped (leaf force 220 N), stem not torn off: trying another direction",
+  "6274: pluck direction: rcm",
+  "6311: pluck tilt 59 deg stopped (leaf force 204 N), stem not torn off",
+  "6377: pluck did not take the fruit off: twisting instead",
+  "6439: stem broke at twist +99 deg (F 0 N, T 1.49 N m)",
+  "6523: phase retreat",
+  "6565: phase lift",
+  "6614: phase transport",
+  "6774: fruit 7 in basket",
+  "6774: fruit in crate basket2 (3)",
+  "6986: vehicle at x=0.956 (target 0.971)",
+  "6986: LOD: interactive [3, 4, 5, 6, 7, 8, 9] (+1 / -1)",
+  "7094: target slot 3: est err 0.8 cm, 2 view(s) (camera beside the jaws), real T2 (Ep) in grid cell row 6 / column 6 (45 cells seen), azimuth +38 deg / 85 % height; T1 (Fp, RCM pivot) 20 cm out at 35 deg, line clearance 1.6 cm, turn on the way to T1 27 deg; path 42 cm (diffusion), tube cost 23.9 cm, deepest 4.6 cm, 16/16 paths passed",
+  "7094: phase approach",
+  "7132: phase line",
+  "7334: re-grip: widest section -1.4 cm from the pad centre line -> hand -1.4 cm",
+  "7380: re-grip does not converge (-1.4 -> -1.8 cm): back to the planned grip height",
+  "7426: pluck direction: forward",
+  "7447: pluck tilt 21 deg stopped (leaf force 228 N), stem not torn off",
+  "7498: pluck did not take the fruit off: twisting instead",
+  "7548: stem broke at twist -80 deg (F 0 N, T 1.13 N m)",
+  "7626: phase retreat",
+  "7666: phase lift",
+  "7714: phase transport",
+  "7852: fruit 3 in basket",
+  "7852: fruit in crate basket (4)",
+  "7962: LOD: interactive [4, 5, 6, 7, 8, 9, 10] (+1 / -1)",
+  "8074: target slot 9: est err 1.9 cm, 1 view(s) (camera beside the jaws), real T2 (Ep) in grid cell row 3 / column 2 (43 cells seen), azimuth -22 deg / 69 % height; T1 (Fp, RCM pivot) 20 cm out at 35 deg, line clearance 1.9 cm, turn on the way to T1 14 deg; path 44 cm (diffusion), tube cost 27.4 cm, deepest 4.9 cm, 32/32 paths passed",
+  "8074: phase approach",
+  "8116: phase line",
+  "8405: re-grip: widest section +2.3 cm from the pad centre line -> hand +2.3 cm",
+  "8455: pluck direction: rcm",
+  "8495: pluck tilt 64 deg stopped (leaf force 219 N), stem not torn off: trying another direction",
+  "8563: pluck direction: rcm",
+  "8589: pluck tilt 42 deg stopped (leaf force 218 N), stem not torn off",
+  "8646: pluck did not take the fruit off: twisting instead",
+  "8708: twist +99 deg stopped (limit), stem not broken: trying the other direction",
+  "8801: twist -54 deg stopped (leaf force 220 N), stem not broken",
+  "8845: re-grip: widest section -3.0 cm from the pad centre line -> hand -3.0 cm",
+  "8898: re-grip: widest section +1.3 cm from the pad centre line -> hand +1.3 cm",
+  "8943: stem not broken by the twist: pulling along the fruit axis",
+  "8977: stem broke during the axial pull (F 73 N, T 0.03 N m)",
+  "8977: phase retreat",
+  "9017: phase lift",
+  "9071: phase transport",
+  "9212: fruit 9 in basket",
+  "9212: fruit in crate basket2 (4)",
+  "9391: vehicle at x=1.147 (target 1.162)",
+  "9391: LOD: interactive [5, 6, 7, 8, 9, 10, 11] (+1 / -1)",
+  "9489: target slot 1: est err 1.2 cm, 1 view(s) (camera beside the jaws), real T2 (Ep) in grid cell row 4 / column 2 (62 cells seen), azimuth -22 deg / 74 % height; T1 (Fp, RCM pivot) 20 cm out at 35 deg, line clearance 2.8 cm, turn on the way to T1 28 deg; path 42 cm (diffusion), tube cost 0.0 cm, deepest 0.0 cm, 64/64 paths passed",
+  "9489: phase approach",
+  "9530: phase line",
+  "9683: re-grip: widest section -3.0 cm from the pad centre line -> hand -3.0 cm",
+  "9736: re-grip: widest section -1.3 cm from the pad centre line -> hand -1.3 cm",
+  "9781: pluck direction: rcm",
+  "9810: pluck tilt 46 deg stopped (leaf force 201 N), stem not torn off: trying another direction",
+  "9869: pluck direction: rcm",
+  "9926: stem tore off at tilt 91 deg (stem bent 37 deg, F 55 N, T 1.15 N m)",
+  "9931: phase retreat",
+  "9972: phase lift",
+  "10023: phase transport",
+  "10165: fruit 1 in basket",
+  "10165: fruit in crate basket (5)",
+  "10371: vehicle at x=1.336 (target 1.351)",
+  "10371: LOD: interactive [6, 7, 8, 9, 10, 11] (+0 / -1)",
+  "10499: target slot 5: est err 1.2 cm, 2 view(s) (camera beside the jaws), real T2 (Ep) in grid cell row 4 / column 7 (61 cells seen), azimuth +52 deg / 74 % height; T1 (Fp, RCM pivot) 20 cm out at 35 deg, line clearance 3.4 cm, turn on the way to T1 52 deg; path 56 cm (diffusion), tube cost 0.1 cm, deepest 0.1 cm, 48/64 paths passed",
+  "10499: phase approach",
+  "10551: phase line",
+  "10700: pluck direction: rcm",
+  "10789: pluck tilt 125 deg stopped (limit), stem not torn off: trying another direction",
+  "10888: pluck direction: rcm",
+  "10961: stem tore off at tilt 117 deg (stem bent 44 deg, F 0 N, T 1.45 N m)",
+  "10966: phase retreat",
+  "11004: phase lift",
+  "11060: phase transport",
+  "11191: fruit 5 in basket",
+  "11191: fruit in crate basket2 (5)",
+  "11397: vehicle at x=1.442 (target 1.456)",
+  "11397: LOD: interactive [7, 8, 9, 10, 11] (+0 / -1)",
+  "11508: target slot 6: est err 2.4 cm, 2 view(s) (camera beside the jaws), real T2 (Ep) in grid cell row 5 / column 3 (59 cells seen), azimuth -8 deg / 79 % height; T1 (Fp, RCM pivot) 20 cm out at 35 deg, line clearance 2.3 cm, turn on the way to T1 16 deg; path 37 cm (diffusion), tube cost 0.0 cm, deepest 0.0 cm, 64/64 paths passed",
+  "11508: phase approach",
+  "11550: phase line",
+  "11716: re-grip: widest section -2.2 cm from the pad centre line -> hand -2.2 cm",
+  "11765: re-grip: widest section -1.3 cm from the pad centre line -> hand -1.3 cm",
+  "11810: pluck direction: rcm",
+  "11852: stem tore off at tilt 67 deg (stem bent 23 deg, F 33 N, T 0.89 N m)",
+  "11857: phase retreat",
+  "11900: phase lift",
+  "11947: phase transport",
+  "12084: fruit 6 in basket",
+  "12084: fruit in crate basket (6)",
+  "12248: vehicle at x=1.579 (target 1.594)",
+  "12248: LOD: interactive [8, 9, 10, 11] (+0 / -1)",
+  "12388: target slot 2: est err 0.6 cm, 2 view(s) (camera beside the jaws), real T2 (Ep) in grid cell row 0 / column 4 (64 cells seen), azimuth +8 deg / 53 % height; T1 (Fp, RCM pivot) 20 cm out at 35 deg, line clearance 0.7 cm, turn on the way to T1 14 deg; path 49 cm (diffusion), tube cost 125.7 cm, deepest 4.9 cm, 32/32 paths passed",
+  "12388: phase approach",
+  "12444: phase line",
+  "12613: pluck direction: rcm",
+  "12655: pluck tilt 67 deg stopped (leaf force 212 N), stem not torn off: trying another direction",
+  "12725: pluck direction: forward",
+  "12781: stem tore off at tilt 56 deg (stem bent 44 deg, F 7 N, T 0.06 N m)",
+  "12870: phase retreat",
+  "12908: phase lift",
+  "12968: phase transport",
+  "13102: fruit 2 in basket",
+  "13102: fruit in crate basket2 (6)",
+  "13375: scan: 3 views, 16 fruit",
+  "13544: vehicle at x=2.064 (target 2.079)",
+  "13707: scan: 3 views, 11 fruit",
+  "13707: row finished"
+ ],
+ "lod_log": [
+  {
+   "reason": "target",
+   "released": [],
+   "assigned": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "interactive": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "reason": "target",
+   "released": [],
+   "assigned": [
+    4
+   ],
+   "interactive": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "reason": "target",
+   "released": [],
+   "assigned": [
+    5
+   ],
+   "interactive": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "reason": "target",
+   "released": [],
+   "assigned": [],
+   "interactive": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "reason": "target",
+   "released": [
+    0
+   ],
+   "assigned": [
+    6,
+    7
+   ],
+   "interactive": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  {
+   "reason": "target",
+   "released": [
+    7
+   ],
+   "assigned": [
+    0
+   ],
+   "interactive": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "reason": "target",
+   "released": [
+    0,
+    1
+   ],
+   "assigned": [
+    7,
+    8
+   ],
+   "interactive": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ]
+  },
+  {
+   "reason": "target",
+   "released": [
+    2
+   ],
+   "assigned": [
+    9
+   ],
+   "interactive": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  {
+   "reason": "target",
+   "released": [
+    3
+   ],
+   "assigned": [
+    10
+   ],
+   "interactive": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "reason": "target",
+   "released": [
+    4
+   ],
+   "assigned": [
+    11
+   ],
+   "interactive": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ]
+  },
+  {
+   "reason": "target",
+   "released": [
+    5
+   ],
+   "assigned": [],
+   "interactive": [
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ]
+  },
+  {
+   "reason": "target",
+   "released": [
+    6
+   ],
+   "assigned": [],
+   "interactive": [
+    7,
+    8,
+    9,
+    10,
+    11
+   ]
+  },
+  {
+   "reason": "target",
+   "released": [
+    7
+   ],
+   "assigned": [],
+   "interactive": [
+    8,
+    9,
+    10,
+    11
+   ]
+  }
+ ],
+ "html_parts": [
+  {
+   "part": 1,
+   "frame_range": [
+    0,
+    2756
+   ],
+   "x": [
+    -1.0225001976141295e-06,
+    2.0643877342042596
+   ],
+   "objects": 1669,
+   "frames": 2756,
+   "size_mb": 54.7,
+   "bodies": 1228,
+   "overlays": 13,
+   "cameras": [
+    "corner",
+    "follow",
+    "wrist",
+    "top",
+    "front"
+   ],
+   "scenery": {
+    "enabled": true,
+    "radius": 40.0,
+    "rocks": 34,
+    "trees": 22,
+    "stumps": 8,
+    "hut": true,
+    "models": [
+     "hut",
+     "stump_oak",
+     "stump_sycamore",
+     "tree_autumn",
+     "tree_cherry",
+     "tree_fir",
+     "tree_lowpoly",
+     "tree_palm",
+     "tree_royal_palm"
+    ],
+    "center": [
+     2.69,
+     0.0
+    ]
+   }
+  }
+ ]
+}

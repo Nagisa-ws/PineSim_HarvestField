@@ -1,0 +1,270 @@
+{
+ "sections": [
+  {
+   "tag": "sac_s000",
+   "plants": 12,
+   "placed": 11,
+   "failure": "row_finished_incomplete",
+   "skipped": {
+    "fruit_dropped": 1
+   },
+   "sim_time_s": 247.5,
+   "compute_s": 88.95634743406845,
+   "s_per_fruit": 30.586940675824405,
+   "wall_s": 604.9
+  },
+  {
+   "tag": "sac_s012",
+   "plants": 12,
+   "placed": 11,
+   "failure": "row_finished_incomplete",
+   "skipped": {
+    "pull_slip": 1,
+    "plan_no_candidate": 1
+   },
+   "sim_time_s": 293.26,
+   "compute_s": 117.47123475906847,
+   "s_per_fruit": 37.339203159915314,
+   "wall_s": 755.8
+  },
+  {
+   "tag": "sac_s024",
+   "plants": 12,
+   "placed": 9,
+   "failure": "row_finished_incomplete",
+   "skipped": {
+    "grip_slip": 1,
+    "grasp_miss": 1,
+    "plan_no_candidate": 1,
+    "fruit_hit": 1
+   },
+   "sim_time_s": 302.84000000000003,
+   "compute_s": 111.9143302890152,
+   "s_per_fruit": 46.08381447655725,
+   "wall_s": 729.3
+  },
+  {
+   "tag": "sac_s036",
+   "plants": 12,
+   "placed": 9,
+   "failure": "row_finished_incomplete",
+   "skipped": {
+    "leaf_uprooted": 1,
+    "plan_no_candidate": 1,
+    "plan_no_feasible_route": 1,
+    "plan_unroll_no_path": 1
+   },
+   "sim_time_s": 225.28,
+   "compute_s": 104.72622109095391,
+   "s_per_fruit": 36.66735789899488,
+   "wall_s": 576.5
+  },
+  {
+   "tag": "sac_s048",
+   "plants": 12,
+   "placed": 9,
+   "failure": "row_finished_incomplete",
+   "skipped": {
+    "pull_slip": 1,
+    "plan_unroll_no_path": 1,
+    "plan_no_candidate": 1
+   },
+   "sim_time_s": 234.56,
+   "compute_s": 88.81799187594152,
+   "s_per_fruit": 35.93088798621572,
+   "wall_s": 533.7
+  }
+ ],
+ "totals": {
+  "n_placed": 49,
+  "n_targets": 60,
+  "attempts": 70,
+  "grasped": 55,
+  "detached": 50,
+  "control_steps": 65172,
+  "rl_steps": 13957,
+  "damage_events": 2,
+  "leaf_damage": 40,
+  "lod_swaps": 152,
+  "lod_deferred": 0,
+  "unloads": 0,
+  "wall_s": 3200.2,
+  "sim_time_s": 1303.44,
+  "vehicle_travel_m": 10.458231993994794
+ },
+ "skipped": {
+  "fruit_dropped": 1,
+  "pull_slip": 2,
+  "plan_no_candidate": 4,
+  "grip_slip": 1,
+  "grasp_miss": 1,
+  "fruit_hit": 1,
+  "leaf_uprooted": 1,
+  "plan_no_feasible_route": 1,
+  "plan_unroll_no_path": 2
+ },
+ "row_complete": true,
+ "plants": 60,
+ "harvested": 49,
+ "success_percent": 81.7,
+ "by_section": {
+  "sac_s000": {
+   "first": 0,
+   "plants": 12,
+   "harvested": 11,
+   "not_harvested": {
+    "11": "fruit_dropped"
+   },
+   "not_tried": []
+  },
+  "sac_s012": {
+   "first": 12,
+   "plants": 12,
+   "harvested": 11,
+   "not_harvested": {
+    "21": "pull_slip"
+   },
+   "not_tried": []
+  },
+  "sac_s024": {
+   "first": 24,
+   "plants": 12,
+   "harvested": 9,
+   "not_harvested": {
+    "26": "grip_slip",
+    "27": "grasp_miss",
+    "29": "plan_no_candidate"
+   },
+   "not_tried": []
+  },
+  "sac_s036": {
+   "first": 36,
+   "plants": 12,
+   "harvested": 9,
+   "not_harvested": {
+    "38": "plan_no_candidate",
+    "42": "plan_no_feasible_route",
+    "44": "plan_unroll_no_path"
+   },
+   "not_tried": []
+  },
+  "sac_s048": {
+   "first": 48,
+   "plants": 12,
+   "harvested": 9,
+   "not_harvested": {
+    "53": "pull_slip",
+    "57": "plan_unroll_no_path",
+    "59": "plan_no_candidate"
+   },
+   "not_tried": []
+  }
+ },
+ "fruits_in_crates_all_runs": 49,
+ "cycle_incl_repeats_mean_s": 29.8,
+ "cycle_incl_repeats_max_s": 61.7,
+ "cycles_under_40s": "45/49",
+ "joint_speed_peak_over_limit": {
+  "scan": 0.95,
+  "look": 0.95,
+  "approach": 0.86,
+  "line": 0.85,
+  "align": 0.11,
+  "open": 0.09,
+  "advance": 0.12,
+  "grasp": 0.34,
+  "regrip": 0.4,
+  "pluck": 0.67,
+  "retreat": 0.69,
+  "lift": 0.84,
+  "transport": 0.89,
+  "release": 0.11,
+  "verify": 0.08,
+  "return": 0.98,
+  "drive": 0.84,
+  "twist": 0.73,
+  "pull": 0.06,
+  "back_out": 0.69,
+  "hold": 0.09
+ },
+ "rcm_pivot_error_mm": {
+  "line": [
+   4.7,
+   16.6
+  ],
+  "align": [
+   1.3,
+   15.6
+  ],
+  "open": [
+   1.4,
+   19.8
+  ],
+  "advance": [
+   4.4,
+   83.0
+  ],
+  "grasp": [
+   6.0,
+   50.5
+  ],
+  "regrip": [
+   4.2,
+   38.9
+  ],
+  "pluck": [
+   29.0,
+   316.3
+  ],
+  "retreat": [
+   9.6,
+   68.8
+  ],
+  "twist": [
+   133.2,
+   300.8
+  ],
+  "pull": [
+   15.8,
+   61.7
+  ],
+  "hold": [
+   19.1,
+   20.8
+  ]
+ },
+ "methods": {
+  "pluck": 25,
+  "pull": 12,
+  "twist": 12
+ },
+ "exits": {
+  "axis_now": 49
+ },
+ "path_redraws": {
+  "count": 237,
+  "switched": 0,
+  "outcomes": {
+   "kept": 237
+  },
+  "compute_s_each": 0.16,
+  "note": "computed while the arm moves; a result is used only after its real computing time"
+ },
+ "depth_offset_mm": {
+  "mean_abs": 0.11,
+  "max_abs": 0.4
+ },
+ "timing": {
+  "fruits_timed": 49,
+  "observe_to_basket_s_mean": 25.554451067651527,
+  "observe_to_basket_s_median": 24.841500376997864,
+  "observe_to_basket_s_max": 39.066299204053905,
+  "observe_to_basket_under_40s": 1.0,
+  "cycle_s_mean": 27.852818414590306,
+  "compute_s_mean": 7.898124537039287,
+  "s_per_fruit": 37.04747194793974,
+  "motion_s_total": 1303.44,
+  "compute_s_total": 511.88612544904754
+ },
+ "policy": "onnx:models/harvest_v1.onnx"
+}

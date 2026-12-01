@@ -1,0 +1,16 @@
+{
+ "success_rate": 0.3333333333333333,
+ "fruit_rate": 0.8333333333333334,
+ "mean_return": 325.9918457664685,
+ "s_per_fruit": 31.293947073888262,
+ "failures": [
+  "",
+  "row_finished_incomplete@advance",
+  "row_finished_incomplete@line"
+ ],
+ "seeds": [
+  797400,
+  797401,
+  797402
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "timesteps": 5000,
+ "success_rate": 1.0,
+ "fruit_rate": 1.0,
+ "mean_return": 508.43277772362217,
+ "s_per_fruit": 25.212963988074193,
+ "failures": [
+  "",
+  "",
+  ""
+ ],
+ "validation_seeds": [
+  797400,
+  797401,
+  797402
+ ],
+ "reference_baseline": {
+  "success_rate": 0.3333333333333333,
+  "fruit_rate": 0.8333333333333334,
+  "mean_return": 325.9918457664685,
+  "s_per_fruit": 31.293947073888262,
+  "failures": [
+   "",
+   "row_finished_incomplete@advance",
+   "row_finished_incomplete@line"
+  ]
+ },
+ "beats_reference": true
+}

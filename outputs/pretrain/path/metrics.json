@@ -1,0 +1,54 @@
+{
+ "train_paths": 4748,
+ "label_offset_rms_cm": 1.332305669784546,
+ "label_max_offset_cm_median": 1.3650380373001099,
+ "label_cost_vs_direct_train": 0.9286693334579468,
+ "models": {
+  "8": {
+   "file": "models/path_diffusion.pt",
+   "K": 8,
+   "epochs": 300,
+   "train_paths": 4748,
+   "train_wall_s": 259.3,
+   "final_loss": 0.02843457916414125,
+   "validation": {
+    "direct": {
+     "proposed": 1.0,
+     "passes_true_tube": 0.98,
+     "true_cost_mean": 0.11914452394083191,
+     "true_leaf_bend_deg_mean": 4.4595149493990505,
+     "length_cm": 46.15759455688491
+    },
+    "planner": {
+     "proposed": 1.0,
+     "passes_true_tube": 1.0,
+     "true_cost_mean": 0.11203956882748253,
+     "true_leaf_bend_deg_mean": 4.359236014456002,
+     "length_cm": 47.31501364274804,
+     "true_cost_vs_direct": 0.9403669184420279,
+     "ms_per_candidate": 282.61208629608154
+    },
+    "diffusion": {
+     "proposed": 0.996,
+     "passes_true_tube": 1.0,
+     "true_cost_mean": 0.11439770720332987,
+     "true_leaf_bend_deg_mean": 4.390918908016251,
+     "length_cm": 46.98523473053221,
+     "true_cost_vs_direct": 0.95999989439292,
+     "samples_passing_camera_tube": 0.9955,
+     "ms_per_candidate": 11.919894218444824
+    },
+    "label": {
+     "proposed": 1.0,
+     "passes_true_tube": 1.0,
+     "true_cost_mean": 0.10945905759612959,
+     "true_leaf_bend_deg_mean": 4.331286948476563,
+     "length_cm": 47.23856041420945,
+     "true_cost_vs_direct": 0.9187082542751842
+    },
+    "n_candidates": 250
+   },
+   "parameters": 551248
+  }
+ }
+}

@@ -1,0 +1,12 @@
+timesteps,policy,success_rate,fruit_rate,mean_return,s_per_fruit,failures
+0,reference,0.333,0.833,325.99,31.3,|row_finished_incomplete@advance|row_finished_incomplete@line
+5000,sac,1.000,1.000,508.43,25.2,||
+10000,sac,0.333,0.833,335.51,30.8,|row_finished_incomplete@advance|row_finished_incomplete@line
+15000,sac,0.667,0.917,404.96,28.8,|row_finished_incomplete@advance|
+20000,sac,1.000,1.000,504.36,25.8,||
+25000,sac,1.000,1.000,457.22,27.0,||
+30000,sac,0.667,0.917,432.64,30.0,||row_finished_incomplete@grasp
+35000,sac,0.667,0.917,458.83,27.6,||row_finished_incomplete@look
+40000,sac,0.667,0.917,370.22,28.3,||row_finished_incomplete@line
+45000,sac,1.000,1.000,500.72,25.8,||
+50000,sac,0.667,0.917,361.90,28.1,||row_finished_incomplete@line

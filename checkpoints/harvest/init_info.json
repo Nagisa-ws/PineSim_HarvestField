@@ -1,0 +1,13 @@
+{
+ "kind": "v6_mission3_features",
+ "source_model": "checkpoints/v6_init/best_model.zip",
+ "transfer": {
+  "source_model": "/mnt/c/Users/HP/Mujoco_ws/v7_prototype/checkpoints/v6_init/best_model.zip",
+  "n_new_dims": 0,
+  "new_dims": [],
+  "obs_dim": 63
+ },
+ "reset_residual_output": true,
+ "anchor_target": "zero",
+ "note": "weights + normalisation transferred; inputs constant in the source or redefined were zeroed; the residual output layer restarts near zero, so the hidden layers carry the transferred representation and behaviour starts at the reference controller"
+}

@@ -1,0 +1,200 @@
+libEGL warning: failed to open /dev/dri/renderD128: Permission denied
+
+libEGL warning: NEEDS EXTENSION: falling back to kms_swrast
+[0;93m2026-12-01 15:01:11.064955151 [W:onnxruntime:Default, device_discovery.cc:164 DiscoverDevicesForPlatform] GPU device discovery failed: device_discovery.cc:89 ReadFileContents Failed to open file: "/sys/class/drm/card0/device/vendor"[m
+harvest method: pluck
+scene: 60 plants, pool 10 slots (2 per kind), nv 2086, built in 15.9 s
+[1000 steps | sim 20 s | wall 71 s | 50 ms/step] x=3.79 m, fruits 1, phase 'look', interactive 7
+[2000 steps | sim 40 s | wall 127 s | 55 ms/step] x=3.94 m, fruits 2, phase 'advance', interactive 7
+[3000 steps | sim 60 s | wall 169 s | 43 ms/step] x=3.94 m, fruits 2, phase 'back_out', interactive 7
+[4000 steps | sim 80 s | wall 224 s | 55 ms/step] x=4.09 m, fruits 2, phase 'look', interactive 7
+[5000 steps | sim 100 s | wall 273 s | 49 ms/step] x=4.17 m, fruits 2, phase 'pull', interactive 7
+[6000 steps | sim 120 s | wall 325 s | 52 ms/step] x=4.47 m, fruits 3, phase 'open', interactive 7
+[7000 steps | sim 140 s | wall 373 s | 48 ms/step] x=4.47 m, fruits 3, phase 'advance', interactive 7
+[8000 steps | sim 160 s | wall 413 s | 40 ms/step] x=4.47 m, fruits 4, phase 'return', interactive 7
+[9000 steps | sim 180 s | wall 465 s | 52 ms/step] x=4.58 m, fruits 4, phase 'transport', interactive 7
+[10000 steps | sim 200 s | wall 510 s | 45 ms/step] x=4.74 m, fruits 5, phase 'look', interactive 7
+[11000 steps | sim 220 s | wall 556 s | 46 ms/step] x=4.74 m, fruits 6, phase 'return', interactive 7
+[12000 steps | sim 240 s | wall 607 s | 51 ms/step] x=4.99 m, fruits 6, phase 'align', interactive 7
+[13000 steps | sim 260 s | wall 651 s | 44 ms/step] x=5.14 m, fruits 7, phase 'line', interactive 7
+[14000 steps | sim 280 s | wall 702 s | 51 ms/step] x=5.14 m, fruits 8, phase 'pluck', interactive 7
+[15000 steps | sim 300 s | wall 744 s | 41 ms/step] x=5.63 m, fruits 9, phase 'scan', interactive 7
+{
+ "policy": "onnx:models/harvest_v1.onnx",
+ "harvest_method": "pluck",
+ "seed": 990024,
+ "field_seed": 2026,
+ "n_plants": 60,
+ "n_placed": 9,
+ "n_targets": 12,
+ "failure": "row_finished_incomplete",
+ "termination": "row_finished_incomplete",
+ "stops": 12,
+ "vehicle_travel_m": 2.027632488176047,
+ "drift_max_m": 0.0005778884302962695,
+ "crate_counts": [
+  5,
+  4
+ ],
+ "unloads": 0,
+ "stored_by_operator": 0,
+ "lod_swaps": 33,
+ "lod_deferred": 0,
+ "lod_max_interactive": 7,
+ "skipped": {
+  "grip_slip": 1,
+  "grasp_miss": 1,
+  "plan_no_candidate": 1,
+  "fruit_hit": 1
+ },
+ "damage_events": 1,
+ "leaf_damage": 6,
+ "attempts": 17,
+ "grasped": 11,
+ "detached": 9,
+ "est_error_cm_median": 2.3865478374669373,
+ "control_steps": 15142,
+ "rl_steps": 2860,
+ "sim_time_s": 302.84000000000003,
+ "compute_s": 111.9143302890152,
+ "fail_phase": "advance",
+ "timing": {
+  "fruits_timed": 9,
+  "observe_to_basket_s_mean": 25.587728461110835,
+  "observe_to_basket_s_median": 27.35064002301428,
+  "observe_to_basket_s_max": 32.858500930021364,
+  "observe_to_basket_under_40s": 1.0,
+  "cycle_s_mean": 27.841061794444165,
+  "compute_s_mean": 7.996617349999724,
+  "s_per_fruit": 46.08381447655725,
+  "motion_s_total": 302.84000000000003,
+  "compute_s_total": 111.9143302890152
+ },
+ "observe_to_basket_s": [
+  27.4,
+  21.6,
+  20.3,
+  31.9,
+  27.4,
+  27.4,
+  21.9,
+  19.6,
+  32.9
+ ],
+ "cycle_incl_repeats_s": [
+  29.9,
+  23.7,
+  22.1,
+  61.1,
+  29.9,
+  46.0,
+  40.4,
+  24.1,
+  34.8
+ ],
+ "cycle_incl_repeats_mean_s": 34.66148367055258,
+ "cycle_incl_repeats_max_s": 61.0859577529918,
+ "cycles_under_40s": 6,
+ "repeated_attempts": [
+  "grasp_miss",
+  "grasp_miss",
+  "pull_slip",
+  "grasp_miss"
+ ],
+ "joint_speed_peak_over_limit": {
+  "scan": 0.95,
+  "look": 0.94,
+  "approach": 0.86,
+  "line": 0.85,
+  "align": 0.08,
+  "open": 0.08,
+  "advance": 0.11,
+  "grasp": 0.34,
+  "regrip": 0.11,
+  "pluck": 0.67,
+  "retreat": 0.69,
+  "lift": 0.84,
+  "transport": 0.87,
+  "release": 0.08,
+  "verify": 0.08,
+  "return": 0.98,
+  "drive": 0.84,
+  "back_out": 0.69,
+  "pull": 0.06,
+  "twist": 0.67
+ },
+ "compute_by": {
+  "views": 1.24,
+  "move_plan": 6.52,
+  "perception": 25.99,
+  "plan_approach": 49.36,
+  "replan_parallel": 9.64,
+  "replan_sim_camera": 69.01,
+  "twist_plan": 25.82,
+  "plan_carry": 2.95,
+  "route_check": 0.03
+ },
+ "overrides": {
+  "harvest": {
+   "method": "pluck"
+  },
+  "eval_field": {
+   "section": [
+    24,
+    12
+   ]
+  }
+ },
+ "replan_stats": {
+  "kept": 62
+ },
+ "rcm_pivot_error_mm": {
+  "line": [
+   4.5,
+   15.3
+  ],
+  "align": [
+   0.9,
+   3.0
+  ],
+  "open": [
+   1.2,
+   5.4
+  ],
+  "advance": [
+   5.4,
+   54.2
+  ],
+  "grasp": [
+   8.3,
+   50.5
+  ],
+  "regrip": [
+   4.3,
+   25.8
+  ],
+  "pluck": [
+   48.0,
+   316.3
+  ],
+  "retreat": [
+   7.7,
+   67.6
+  ],
+  "pull": [
+   20.5,
+   61.7
+  ],
+  "twist": [
+   115.6,
+   236.0
+  ]
+ },
+ "side_beds_per_side": 3,
+ "side_edge_gap_m": 0.7,
+ "side_plants": 384,
+ "wall_s": 729.3,
+ "video_frames": null
+}
+RESULT sac_s024: 9/12 fruits in the crate (75 %), cycle per fruit incl. repeated attempts: mean 34.66148367055258, max 61.0859577529918 s, under 40 s: 6/9; skipped {'grip_slip': 1, 'grasp_miss': 1, 'plan_no_candidate': 1, 'fruit_hit': 1}
+-> /mnt/c/Users/HP/Mujoco_ws/v7_prototype/outputs/eval/sac_s024

@@ -26,3 +26,8 @@ Thumbs.db
 # Version 7: generated data and run outputs
 checkpoints/harvest/replay_buffer.pkl
 checkpoints/harvest/tb/
+checkpoints/harvest/replay_buffer.pkl
+outputs/pretrain/seg/train.npz
+outputs/pretrain/path/train.npz.geo.pkl
+outputs/pretrain/path/val.npz.geo.pkl
+backup_claude/
