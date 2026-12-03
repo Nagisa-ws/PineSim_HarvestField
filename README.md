@@ -2,6 +2,11 @@
 
 ||ヽ(\*￣▽￣\*)ノミ|Ю
 
+
+https://github.com/user-attachments/assets/6a75fd68-23ce-4511-8436-bc9fa96b87cd
+
+
+
 **Version 7 of the pineapple-harvest simulation. A wrist camera finds the fruit, the grip point T2 is chosen on the
 part of the fruit shoulder the camera really saw, the entry point T1 is placed 20 cm outside it in the widest gap
 between the leaves, a path-diffusion model draws a curved path to T1, and the gripper goes straight in with the tool
