@@ -130,7 +130,7 @@ The carrier drives along the row until the next remembered fruit is $`\Delta x^\
 (accepted window 0.78–1.12 m). The drive is a proportional controller on the track speed, independent of the arm:
 
 ```math
-v = \operatorname{sign}(e)\,\max\!\big(\lvert \operatorname{clip}(k_x e,\,-v_{\max},\,v_{\max})\rvert,\ v_{\min}\big),\qquad
+v = \mathrm{sign}(e)\,\max\!\big(\lvert \mathrm{clip}(k_x e,\,-v_{\max},\,v_{\max})\rvert,\ v_{\min}\big),\qquad
 e = x^\ast - x,\quad k_x = 2.5\ \text{s}^{-1},\ v_{\max} = 0.45\ \text{m/s},\ v_{\min} = 0.05\ \text{m/s},
 ```
 
@@ -167,7 +167,7 @@ depth, calibration error 0.3° / 3 mm.
 
 **Pixel classes (pretraining 1).** A small U-Net (118,964 parameters, input 320 × 240) gives class scores
 $`s_k(u, v)`$ for $`k \in`$ {background, leaf, fruit, crown}; the label is $`\arg\max_k s_k`$. It is trained with a
-class-weighted cross-entropy, the weight of a class being $`w_k = \operatorname{clip}\big(1/\sqrt{\pi_k/\max_j \pi_j},\,1,\,4\big)`$
+class-weighted cross-entropy, the weight of a class being $`w_k = \mathrm{clip}\big(1/\sqrt{\pi_k/\max_j \pi_j},\,1,\,4\big)`$
 for the pixel share $`\pi_k`$:
 
 ```math
@@ -185,12 +185,12 @@ points). Each cluster is fitted with a cylinder whose axis $`\hat u = (t_x, t_y,
 18°, by robust least squares on the middle 80 % of the visible height:
 
 ```math
-\min_{c_x, c_y, t_x, t_y, r}\ \sum_j \operatorname{soft\_l1}\Big(\big\lVert (X_j - c_0) - ((X_j - c_0)\cdot\hat u)\,\hat u\big\rVert - r\Big)
+\min_{c_x, c_y, t_x, t_y, r}\ \sum_j \mathrm{soft\_l1}\Big(\big\lVert (X_j - c_0) - ((X_j - c_0)\cdot\hat u)\,\hat u\big\rVert - r\Big)
 + w\,(t_x^2 + t_y^2),\qquad r \in [0.060, 0.076]\ \text{m},
 ```
 
 with a small prior $`w`$ that keeps the axis vertical when the visible arc is short. The height follows from the
-visible top (the bottom is usually hidden): $`H = \operatorname{clip}\big(\max(h_{97} - h_{3},\ 1.3 \cdot 2r),\ 0.14,\ 0.22\big)`$.
+visible top (the bottom is usually hidden): $`H = \mathrm{clip}\big(\max(h_{97} - h_{3},\ 1.3 \cdot 2r),\ 0.14,\ 0.22\big)`$.
 The nearest plausible fruit (centre 0.48–0.84 m above the ground) is harvested first.
 
 ### Step 3 — Aim the gripper
@@ -205,7 +205,7 @@ $`\varepsilon`$:
 
 ```math
 \hat n = -\big(\cos\varepsilon\; R_z(\psi)\,\hat a + \sin\varepsilon\; \hat e_z\big),\qquad
-p_{\text{tip}} = \tilde T_2 - D\,\hat n,\quad D = \operatorname{clip}\big(\max(D_{\text{now}},\,0.55),\ \cdot,\ 0.85\big)\ \text{m}.
+p_{\text{tip}} = \tilde T_2 - D\,\hat n,\quad D = \mathrm{clip}\big(\max(D_{\text{now}},\,0.55),\ \cdot,\ 0.85\big)\ \text{m}.
 ```
 
 Directions $`(\varepsilon, \psi)`$ are tried in the order (42°, 0°), (30°, 25°), (30°, −25°), (50°, 0°), (30°, 45°).
@@ -252,14 +252,14 @@ direction would touch a neighbour fruit), with $`\hat r = \cos\varphi\,\hat e_0 
 \hat d = \frac{\cos e\;\hat r + \sin e\;\hat u}{\lVert\cdot\rVert},\qquad T_1 = T_2 + 0.20\,\hat d,\qquad P_{\text{pre}} = T_2 + 0.07\,\hat d .
 ```
 
-High cells are entered steeply: below $`e_{\min}(f) = \operatorname{interp}(f;\ [0.60, 0.72, 0.85] \to [10^\circ, 20^\circ, 35^\circ])`$
+High cells are entered steeply: below $`e_{\min}(f) = \mathrm{interp}(f;\ [0.60, 0.72, 0.85] \to [10^\circ, 20^\circ, 35^\circ])`$
 a direction is skipped, so that a grip just under the crown does not slip.
 
 **Score (computed from the camera, not learned).** With the leaf points $`\ell_k`$ (radius $`\rho_k`$) and the segment
 $`\overline{T_1 T_2}`$:
 
 ```math
-C_{\text{line}} = \min\!\Big(\min_k\big[\operatorname{dist}(\ell_k, \overline{T_1T_2}) - \rho_k\big],\ 0.15\Big),\qquad
+C_{\text{line}} = \min\!\Big(\min_k\big[\mathrm{dist}(\ell_k, \overline{T_1T_2}) - \rho_k\big],\ 0.15\Big),\qquad
 C_{\text{pt}} = \min\!\Big(\min_k\big[\lVert \ell_k - T_2\rVert - \rho_k\big],\ 0.15\Big),
 ```
 
@@ -273,7 +273,7 @@ in the line frame $`(\hat s, \hat x, \hat y)`$ with $`w = 0.188`$ m, $`t = 0.060
 radius $`\rho_o`$) with coordinates $`(s, a, b)`$ in that frame,
 
 ```math
-d_{\text{body}} = \sqrt{\big(s - \operatorname{clip}(s, -0.20, L)\big)^2 + \max(\lvert a\rvert - \tfrac{w}{2}, 0)^2 + \max(\lvert b\rvert - \tfrac{t}{2}, 0)^2}\; - \rho_o \;\ge\; 0.01\ \text{m}.
+d_{\text{body}} = \sqrt{\big(s - \mathrm{clip}(s, -0.20, L)\big)^2 + \max(\lvert a\rvert - \tfrac{w}{2}, 0)^2 + \max(\lvert b\rvert - \tfrac{t}{2}, 0)^2}\; - \rho_o \;\ge\; 0.01\ \text{m}.
 ```
 
 The best 4 candidates that are not next to each other (≥ 3.5 cm apart or ≥ 12° different) go to the path generator.
@@ -296,7 +296,7 @@ M_k = B(s_k) + w_k\,\big(o_{k,1}\,\hat e_1(s_k) + o_{k,2}\,\hat e_2(s_k)\big),\q
 ```
 
 where $`\hat e_1`$ is horizontal and $`\hat e_2 = \hat t \times \hat e_1`$, and the weight
-$`w_k = \operatorname{sm}(s_k/0.35)\cdot\operatorname{sm}\big((1 - s_k)/0.25\big)`$ with $`\operatorname{sm}(x) = 3x^2 - 2x^3`$ (clipped to
+$`w_k = \mathrm{sm}(s_k/0.35)\cdot\mathrm{sm}\big((1 - s_k)/0.25\big)`$ with $`\mathrm{sm}(x) = 3x^2 - 2x^3`$ (clipped to
 [0, 1]) fades the offsets in after the start and out before T1, so the path still arrives straight along the line.
 The points are joined by a smooth spline. The 16 numbers $`x \in \mathbb{R}^{16}`$ are what the Diffusion Policy
 generates ([section 5](#5-the-diffusion-policy-pretraining-2)): 16 samples per T1 candidate, 10 DDIM steps each.
@@ -317,7 +317,7 @@ plant base are stiffer, so they weigh more:
 ```math
 \begin{aligned}
 J &= \sum_i \lambda_i\,\delta_i + 0.05\,\beta_{\max} + 0.02\,\max(\ell - L, 0) + 0.02\,\max\!\Big(\frac{0.05}{R_{\min}} - 0.5,\ 0\Big),\\
-\lambda_i &= \operatorname{clip}\!\Big(\frac{0.30}{d_{\text{base},i}},\ 1,\ 3\Big),\qquad \beta_{\max} = \max_i \frac{\delta_i}{\max(d_{\text{base},i},\ 0.05)} .
+\lambda_i &= \mathrm{clip}\!\Big(\frac{0.30}{d_{\text{base},i}},\ 1,\ 3\Big),\qquad \beta_{\max} = \max_i \frac{\delta_i}{\max(d_{\text{base},i},\ 0.05)} .
 \end{aligned}
 ```
 
@@ -340,11 +340,11 @@ J_{\text{new}} < J_{\text{old}} - \max(0.15\,\lvert J_{\text{old}}\rvert,\ 0.01)
 ($`L_{\text{la}} = 0.12`$ m on the approach, 0.10 m on the line):
 
 ```math
-a_p^{\text{ref}} = s_\phi\,\operatorname{sat}\!\Big(\frac{k_p\,(g - p_{\text{tip}})}{\Delta p_{\max}}\Big)\cdot\operatorname{clip}\!\Big(1 - \frac{\theta_{\text{lag}} - 3^\circ}{8^\circ},\ 0.1,\ 1\Big),\qquad
-a_\theta^{\text{ref}} = \operatorname{sat}\!\Big(\frac{0.8\,\operatorname{Log}(R_{\text{des}} R^\top)}{\Delta\theta_{\max}}\Big),
+a_p^{\text{ref}} = s_\phi\,\mathrm{sat}\!\Big(\frac{k_p\,(g - p_{\text{tip}})}{\Delta p_{\max}}\Big)\cdot\mathrm{clip}\!\Big(1 - \frac{\theta_{\text{lag}} - 3^\circ}{8^\circ},\ 0.1,\ 1\Big),\qquad
+a_\theta^{\text{ref}} = \mathrm{sat}\!\Big(\frac{0.8\,\mathrm{Log}(R_{\text{des}} R^\top)}{\Delta\theta_{\max}}\Big),
 ```
 
-with $`\operatorname{sat}(v) = v/\max(1, \lVert v\rVert)`$, phase gain $`k_p = 4`$ (1.5 while retreating and lifting) and
+with $`\mathrm{sat}(v) = v/\max(1, \lVert v\rVert)`$, phase gain $`k_p = 4`$ (1.5 while retreating and lifting) and
 $`\theta_{\text{lag}}`$ the angle between the actual and the desired tool orientation (the lag factor is active near T1
 and on the line, so that the hand never runs ahead of its own turn).
 
@@ -384,7 +384,7 @@ The insertion runs at the joint speed limit to the pre-grasp point and at **0.10
 moves the insertion depth of the open jaws by at most ±1 cm:
 
 ```math
-\Delta_{\text{depth}} = 0.010\ \text{m}\cdot\operatorname{clip}\!\Big(\frac{1}{N}\sum_{t} a^{\text{SAC}}_{p,t}\cdot\hat z_t,\ -1,\ 1\Big).
+\Delta_{\text{depth}} = 0.010\ \text{m}\cdot\mathrm{clip}\!\Big(\frac{1}{N}\sum_{t} a^{\text{SAC}}_{p,t}\cdot\hat z_t,\ -1,\ 1\Big).
 ```
 
 ### Step 8 — Grip
@@ -404,7 +404,7 @@ The fine moves use an integral term against the soft joint servos and keep the R
 move wants it and the tool turns so that its axis passes through T1,
 
 ```math
-b_{t+1} = \operatorname{clip}_{\lVert\cdot\rVert \le 0.04}\big(b_t + 0.12\,(p^\ast - p_t)\big),\qquad p_{\text{cmd}} = p^\ast + b_{t+1},\qquad
+b_{t+1} = \mathrm{clip}_{\lVert\cdot\rVert \le 0.04}\big(b_t + 0.12\,(p^\ast - p_t)\big),\qquad p_{\text{cmd}} = p^\ast + b_{t+1},\qquad
 \hat z = \frac{G - T_1}{\lVert G - T_1\rVert}\ \ \text{when}\ \lVert G - T_1\rVert > 0.08\ \text{m}.
 ```
 
@@ -505,11 +505,11 @@ The teacher is not a network. It is the tube planner (`plan_tube_path` in `pines
 of step 6 with the **Cross-Entropy Method** over the 16 offsets:
 
 ```math
-o_k^{(m)} = \operatorname{clip}\Big(\mu_k + \sigma_k \odot \Big(\sum_{q=1}^{3} \gamma_q\,\xi_{q}^{(m)} \sin(q\pi s_k) + 0.15\,\eta_k^{(m)} \sin(\pi s_k)\Big),\ \pm 0.10\ \text{m}\Big),\qquad m = 1..64,
+o_k^{(m)} = \mathrm{clip}\Big(\mu_k + \sigma_k \odot \Big(\sum_{q=1}^{3} \gamma_q\,\xi_{q}^{(m)} \sin(q\pi s_k) + 0.15\,\eta_k^{(m)} \sin(\pi s_k)\Big),\ \pm 0.10\ \text{m}\Big),\qquad m = 1..64,
 ```
 
 ```math
-\mu \leftarrow 0.5\,\mu + 0.5\,\overline{o}_{\text{elite}},\qquad \sigma \leftarrow \max\big(0.6\,\sigma + 0.4\,\operatorname{std}(o_{\text{elite}}),\ 4\ \text{mm}\big),
+\mu \leftarrow 0.5\,\mu + 0.5\,\overline{o}_{\text{elite}},\qquad \sigma \leftarrow \max\big(0.6\,\sigma + 0.4\,\mathrm{std}(o_{\text{elite}}),\ 4\ \text{mm}\big),
 ```
 
 with $`\gamma = (1, 0.6, 0.3)`$, $`\xi, \eta \sim \mathcal N(0, 1)`$, the best 10 of 64 as the elite, 8 rounds, $`\sigma_0 = 2`$ cm, starting from the base curve (offsets 0). The low
@@ -540,7 +540,7 @@ sinusoidal step encoding. 551,248 weights in total.
 Cosine schedule with $`T = 50`$ steps and $`s = 0.008`$:
 
 ```math
-\bar\alpha_t = \frac{f(t)}{f(0)},\quad f(t) = \cos^2\!\Big(\frac{t/T + s}{1 + s}\cdot\frac{\pi}{2}\Big),\qquad \beta_t = \operatorname{clip}\Big(1 - \frac{\bar\alpha_t}{\bar\alpha_{t-1}},\ 10^{-4},\ 0.999\Big).
+\bar\alpha_t = \frac{f(t)}{f(0)},\quad f(t) = \cos^2\!\Big(\frac{t/T + s}{1 + s}\cdot\frac{\pi}{2}\Big),\qquad \beta_t = \mathrm{clip}\Big(1 - \frac{\bar\alpha_t}{\bar\alpha_{t-1}},\ 10^{-4},\ 0.999\Big).
 ```
 
 For a label $`x_0`$ (the teacher's 16 offsets, in units of 4 cm), a random step $`t`$ and noise $`\varepsilon \sim \mathcal N(0, I)`$:
@@ -559,10 +559,10 @@ mirrored left ↔ right. Committed run: 259 s, final loss 0.028.
 
 ### 5.5 Sampling (DDIM, 10 steps)
 
-Starting from $`x \sim \mathcal N(0, I)`$ at the steps $`t_i = \operatorname{round}(\operatorname{linspace}(49, 0, 10))`$:
+Starting from $`x \sim \mathcal N(0, I)`$ at the steps $`t_i = \mathrm{round}(\mathrm{linspace}(49, 0, 10))`$:
 
 ```math
-\hat x_0 = \operatorname{clip}\!\Big(\frac{x_{t_i} - \sqrt{1 - \bar\alpha_{t_i}}\,\varepsilon_\theta(x_{t_i}, t_i, h)}{\sqrt{\bar\alpha_{t_i}}},\ -3,\ 3\Big),\qquad
+\hat x_0 = \mathrm{clip}\!\Big(\frac{x_{t_i} - \sqrt{1 - \bar\alpha_{t_i}}\,\varepsilon_\theta(x_{t_i}, t_i, h)}{\sqrt{\bar\alpha_{t_i}}},\ -3,\ 3\Big),\qquad
 x_{t_{i+1}} = \sqrt{\bar\alpha_{t_{i+1}}}\,\hat x_0 + \sqrt{1 - \bar\alpha_{t_{i+1}}}\,\varepsilon_\theta(x_{t_i}, t_i, h),
 ```
 
@@ -592,7 +592,7 @@ In the 60-plant evaluation the path was re-drawn 237 times and never switched (0
 ### 6.1 Composition
 
 ```math
-a = \operatorname{clip}\big(a^{\text{ref}} + g\cdot s\odot a^{\text{SAC}},\ -1,\ 1\big),\qquad s = 0.15 .
+a = \mathrm{clip}\big(a^{\text{ref}} + g\cdot s\odot a^{\text{SAC}},\ -1,\ 1\big),\qquad s = 0.15 .
 ```
 
 With $`a^{\text{SAC}} = 0`$ the robot is exactly the reference controller; the correction is at most 7.5 mm and
@@ -608,7 +608,7 @@ of a phase after 60 steps without progress or 3 shield interventions.
 | Situation | Gate $`g`$ |
 |---|---|
 | Move to T1 | 1 (full) |
-| Line, T1 → 7 cm before T2 | translation along the tool axis: 1; sideways: $`w(d) = \operatorname{clip}\big((d - 0.06)/0.06,\ 0,\ 1\big)`$ with $`d`$ the tip depth past T1; rotation: 0 (RCM lock) |
+| Line, T1 → 7 cm before T2 | translation along the tool axis: 1; sideways: $`w(d) = \mathrm{clip}\big((d - 0.06)/0.06,\ 0,\ 1\big)`$ with $`d`$ the tip depth past T1; rotation: 0 (RCM lock) |
 | Last 7 cm | motion off; the along-axis wish becomes the depth vote (±1 cm) |
 | Grip, pick, exit, lift, carry | 0 (reference only) |
 
@@ -618,7 +618,7 @@ of a phase after 60 steps without progress or 3 shield interventions.
 
 **Action** $`a \in [-1, 1]^6`$ (20 ms, 50 Hz). **Observation**: 63 numbers, the same layout as since Mission 3 of the
 earlier projects, so weights transfer; normalised with running statistics,
-$`\hat o = \operatorname{clip}\big((o - \mu)/\sqrt{\sigma^2 + 10^{-8}},\ -10,\ 10\big)`$, which are stored in the ONNX graph.
+$`\hat o = \mathrm{clip}\big((o - \mu)/\sqrt{\sigma^2 + 10^{-8}},\ -10,\ 10\big)`$, which are stored in the ONNX graph.
 
 | Field | Size | Meaning |
 |---|---|---|
